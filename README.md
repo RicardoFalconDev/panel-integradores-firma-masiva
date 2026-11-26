@@ -7,30 +7,35 @@ Prototipo navegable del panel de gestión de FID (Firma Digital) by Lakaut en HT
 ### Módulos Implementados
 
 1. **Firmas**
-   - Vista Individual: tabla con firmas 1 a 1
-   - Firma Masiva: agrupación de lotes con estado general
+   - Tabla con firmas 1 a 1
    - Columnas: Fecha/Hora, Documento, Estado, Certificado, Hash
 
-2. **Emisión de Certificados**
+2. **Firma masiva** (item propio del menú, sección `firma-masiva`)
+   - Es un **visualizador**: la firma se hace por API, fuera del panel. No hay acciones de reintento ni de borrado
+   - Vista general: tabla de lotes (Nombre de sobre, Fecha de creación, Cantidad de documentos, Certificado, Estado) con búsqueda, rango de fechas, filtros de Estado y Certificado, columnas configurables y paginación. Diseño base en Figma (página "Firma masiva")
+   - Vista en detalle (al tocar una fila o el chevron): resumen del lote (documentos, firmados, con error, porcentaje firmado), errores agrupados por motivo (al tocar un motivo se filtra la tabla) y tabla de documentos con Custom ID, fecha de firma, estado y motivo del error, con búsqueda, filtros y paginación. La vista en detalle no está en Figma todavía: se armó con los componentes del panel
+   - Archivos: `assets/css/firma-masiva.css`, `js/firma-masiva.js`. Los datos de demo están en `demoData.firmasMasivas` (`js/app.js`); los documentos de cada lote se generan al abrir el detalle
+
+3. **Emisión de Certificados**
    - Tabla con persona, resultado (éxito/fallo), ID del certificado
    - Motivo de fallo y tags de alerta
    - Estados con badges de color
 
-3. **Administración de Usuarios**
+4. **Administración de Usuarios**
    - Tabla: Nombre, Apellido, Email, Método de Autenticación, Rol
    - Modal para invitar usuarios (rol: Admin o Colaborador)
    - Menú de acciones (⋯) por usuario
 
-4. **Seguridad y Actividad**
+5. **Seguridad y Actividad**
    - Logs de inicio de sesión
    - Columnas: Usuario, Fecha/Hora, IP, Origen, Dispositivo
 
-5. **Mi Perfil**
+6. **Mi Perfil**
    - Tarjeta de perfil con avatar
    - Información básica (CUIL, email, método de autenticación)
    - Lista de permisos asignados
 
-6. **Personalización** (sección `branding` en el código)
+7. **Personalización** (sección `branding` en el código)
    - Personalización del SDK (el header de la vista previa no lleva logo, solo el botón de cerrar): color principal, tipografía y redondeado de botones (la personalización del logo SVG está oculta por ahora: se reactiva con `LOGO_ENABLED` en `js/branding.js`)
    - Vista previa en vivo con 7 pantallas (Inicio, Código, Correo, Validando, Firmando, Éxito, Error) en móvil (360×720) y escritorio (600×720). El SDK se dibuja a tamaño real y se escala con `transform` para caber en la columna, así conserva siempre su proporción
    - Ilustraciones del SDK (onboarding, SMS, correo) como vectores inline (sprite SVG en `index.html`) pintados por CSS con la escala accent: color pleno `--accent-9` y variante suave `--accent-8`
@@ -125,18 +130,19 @@ assets/
     inputs.css      # Componentes de formulario
     header.css      # Header y layout
     panel.css       # Estilos del panel
+    firma-masiva.css # Firma masiva (general y detalle)
   icons/
     logo-fid.svg    # Logo de FID
 js/
   app.js            # Lógica de la aplicación
+  firma-masiva.js   # Firma masiva: lista de lotes y detalle
 ```
 
 ## 🎯 Funcionalidades Implementadas
 
 ### Navegación
 
-- [x] Sidebar con 5 secciones (Firmas, Certificados, Usuarios, Actividad, Mi Perfil)
-- [x] Tabs dentro de secciones (ej: Vista Individual / Firma Masiva)
+- [x] Sidebar con las secciones (Firmas, Firma masiva, Certificados, Equipo, Actividad, Configuraciones, Personalización, Ayuda)
 - [x] Indicador visual de sección activa
 
 ### Tablas

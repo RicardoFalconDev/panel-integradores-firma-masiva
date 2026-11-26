@@ -113,45 +113,71 @@ const demoData = {
     }
   ],
 
+  // Lotes de firma masiva. La firma ocurre por API; el panel solo los muestra.
+  // Los documentos de cada lote se generan al abrir el detalle (ver js/firma-masiva.js).
   firmasMasivas: [
     {
       id: 'LOTE-2026-001',
-      fecha: '2026-07-20 10:00:00',
-      total: 50,
-      exitosos: 48,
-      errores: 2,
-      estado: 'con-errores',
-      certificado: 'Isaac Meneses',
-      documentosConError: [
-        { documento: 'Certificado_representacion.pdf', motivo: 'Certificado vencido' },
-        { documento: 'Poder_general.pdf', motivo: 'El firmante no completó la validación de identidad' }
-      ]
+      fecha: '2026-03-17 14:32',
+      total: 100,
+      certificado: 'Maria Gonzalez',
+      erroresPorMotivo: [{ motivo: 'Certificado vencido', cantidad: 5 }, { motivo: 'Formato de documento no soportado', cantidad: 3 }, { motivo: 'Documento duplicado', cantidad: 2 }, { motivo: 'Error de conexión con el firmante', cantidad: 2 }]
     },
     {
       id: 'LOTE-2026-002',
-      fecha: '2026-07-19 09:30:00',
-      total: 100,
-      exitosos: 100,
-      errores: 0,
-      estado: 'completada',
-      certificado: 'María González',
-      documentosConError: []
+      fecha: '2026-03-17 13:58',
+      total: 200,
+      certificado: 'Juan Perez',
+      erroresPorMotivo: []
     },
     {
       id: 'LOTE-2026-003',
-      fecha: '2026-07-18 14:15:00',
-      total: 75,
-      exitosos: 70,
-      errores: 5,
-      estado: 'con-errores',
-      certificado: 'Carlos López',
-      documentosConError: [
-        { documento: 'Recibo_haberes_01.pdf', motivo: 'Documento duplicado' },
-        { documento: 'Recibo_haberes_02.pdf', motivo: 'Certificado vencido' },
-        { documento: 'Recibo_haberes_03.pdf', motivo: 'El firmante no completó la validación de identidad' },
-        { documento: 'Recibo_haberes_04.pdf', motivo: 'Formato de documento no soportado' },
-        { documento: 'Recibo_haberes_05.pdf', motivo: 'Error de conexión con el firmante' }
-      ]
+      fecha: '2026-03-16 18:21',
+      total: 500,
+      certificado: 'Laura Martinez',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-004',
+      fecha: '2026-03-12 16:45',
+      total: 30,
+      certificado: 'Carlos Ramirez',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-005',
+      fecha: '2026-03-10 09:12',
+      total: 30,
+      certificado: 'Ana Jimenez',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-006',
+      fecha: '2026-03-16 18:21',
+      total: 100,
+      certificado: 'Claudia Vega',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-007',
+      fecha: '2026-03-12 16:45',
+      total: 300,
+      certificado: 'Ricardo Torres',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-008',
+      fecha: '2026-03-10 09:12',
+      total: 200,
+      certificado: 'Patricia Ortiz',
+      erroresPorMotivo: []
+    },
+    {
+      id: 'LOTE-2026-009',
+      fecha: '2026-03-10 03:12',
+      total: 300,
+      certificado: 'Jorge Ruiz',
+      erroresPorMotivo: []
     }
   ],
 
@@ -300,6 +326,8 @@ function showSection(sectionId) {
     // Poblar tabla si es necesario
     if (sectionId === 'firmas') {
       populateFiremosTable();
+    } else if (sectionId === 'firma-masiva') {
+      showFirmaMasivaLista();
     } else if (sectionId === 'certificados') {
       populateCertificadosTable();
     } else if (sectionId === 'usuarios') {
@@ -339,8 +367,6 @@ function initTabs() {
       appState.currentTab = tabId;
       if (tabId === 'firmas-individual') {
         populateFiremosTable();
-      } else if (tabId === 'firmas-masiva') {
-        populateFirmasMasivasTable();
       }
     });
   });
@@ -389,47 +415,6 @@ function populateFiremosTable() {
 
   applyColumnConfig('firmas-individual');
   applyToolbarFilters(document.getElementById('tab-firmas-individual'));
-}
-
-function populateFirmasMasivasTable() {
-  const tbody = document.querySelector('#tab-firmas-masiva .data-table tbody');
-  if (!tbody) return;
-
-  tbody.innerHTML = '';
-  const data = demoData.firmasMasivas;
-
-  const estadoLoteLabels = {
-    completada: 'Firmado',
-    'con-errores': 'Error en firmas'
-  };
-
-  data.forEach(item => {
-    const row = document.createElement('tr');
-
-    const estadoBadgeClass = item.estado === 'completada' ? 'success' : 'error';
-
-    row.innerHTML = `
-      <td data-col="lote">${item.id}</td>
-      <td data-col="fecha">${item.fecha}</td>
-      <td data-col="total">${item.total}</td>
-      <td data-col="certificado">${item.certificado}</td>
-      <td data-col="estado"><span class="badge ${estadoBadgeClass}">${estadoLoteLabels[item.estado]}</span></td>
-      <td data-col="acciones">
-        <div class="table-actions">
-          <button class="btn-action-pill" onclick="showLoteDetalle('${item.id}')">Mostrar detalles</button>
-        </div>
-      </td>
-    `;
-
-    row.dataset.estado = item.estado;
-    row.dataset.certificado = nameToSlug(item.certificado);
-    row.dataset.filterText = item.id.toLowerCase();
-
-    tbody.appendChild(row);
-  });
-
-  applyColumnConfig('firmas-masiva');
-  applyToolbarFilters(document.getElementById('tab-firmas-masiva'));
 }
 
 // Muestra solo los primeros caracteres de un código sensible (ej. PIN de
@@ -650,75 +635,6 @@ function showFirmaDetalle(id) {
   `;
 
   document.getElementById('modal-firma-detalle').style.display = 'flex';
-}
-
-function showLoteDetalle(id) {
-  const item = demoData.firmasMasivas.find(l => l.id === id);
-  if (!item) return;
-
-  const estadoLoteLabels = { completada: 'Firma completada', 'con-errores': 'Con errores' };
-  const estadoBadgeClass = item.estado === 'completada' ? 'success' : 'warning';
-
-  let erroresHtml = '<p class="empty-state">No hay documentos con error en este lote.</p>';
-  if (item.documentosConError.length > 0) {
-    erroresHtml = item.documentosConError.map((doc, index) => `
-      <div class="error-doc-item">
-        <div class="error-doc-info">
-          <p class="error-doc-name">${doc.documento}</p>
-          <p class="error-doc-motivo">${doc.motivo}</p>
-        </div>
-        <div class="table-actions">
-          <button class="btn-action" onclick="reintentarDocumento('${item.id}', ${index})">Reintentar</button>
-          <button class="btn-action btn-action-danger" onclick="eliminarDocumento('${item.id}', ${index})">Eliminar</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  document.getElementById('lote-detalle-titulo').textContent = `Lote ${item.id}`;
-  document.getElementById('lote-detalle-body').innerHTML = `
-    <div class="lote-summary">
-      <div class="profile-field">
-        <label>Fecha de creación</label>
-        <p>${item.fecha}</p>
-      </div>
-      <div class="profile-field">
-        <label>Total de documentos</label>
-        <p>${item.total}</p>
-      </div>
-      <div class="profile-field">
-        <label>Firmados</label>
-        <p><span class="badge success">${item.exitosos}</span></p>
-      </div>
-      <div class="profile-field">
-        <label>Estado general</label>
-        <p><span class="badge ${estadoBadgeClass}">${estadoLoteLabels[item.estado]}</span></p>
-      </div>
-    </div>
-    <h4 class="detail-section-title">Documentos con error</h4>
-    <div class="error-doc-list">
-      ${erroresHtml}
-    </div>
-  `;
-
-  document.getElementById('modal-lote-detalle').style.display = 'flex';
-}
-
-function reintentarDocumento(loteId, index) {
-  const lote = demoData.firmasMasivas.find(l => l.id === loteId);
-  const doc = lote.documentosConError[index];
-  alert(`Reintentando la firma de "${doc.documento}".`);
-}
-
-function eliminarDocumento(loteId, index) {
-  const lote = demoData.firmasMasivas.find(l => l.id === loteId);
-  const doc = lote.documentosConError[index];
-  if (confirm(`¿Eliminar "${doc.documento}" del lote? No vas a poder deshacer esta acción.`)) {
-    lote.documentosConError.splice(index, 1);
-    lote.errores = lote.documentosConError.length;
-    showLoteDetalle(loteId);
-    populateFirmasMasivasTable();
-  }
 }
 
 function showCertificadoDetalle(id) {
@@ -1232,7 +1148,7 @@ const filterConfigs = {
 
 const filterPanelSelectors = {
   'firmas-individual': '#tab-firmas-individual .toolbar-group',
-  'firmas-masiva': '#tab-firmas-masiva .toolbar-group',
+  'firmas-masiva': '#firma-masiva-lista .toolbar-group',
   certificados: '#section-certificados .toolbar-group'
 };
 
@@ -1361,7 +1277,7 @@ const columnConfigs = {
 
 const columnConfigTableSelectors = {
   'firmas-individual': '#tab-firmas-individual .data-table',
-  'firmas-masiva': '#tab-firmas-masiva .data-table',
+  'firmas-masiva': '#fm-lista-tabla',
   certificados: '#section-certificados .data-table'
 };
 
@@ -1632,13 +1548,11 @@ function initUserActionModals() {
 // ─────────────────────────────────────────────────────────────────────
 
 const exportTableSelectors = {
-  'firmas-individual': '#tab-firmas-individual .data-table',
-  'firmas-masiva': '#tab-firmas-masiva .data-table'
+  'firmas-individual': '#tab-firmas-individual .data-table'
 };
 
 const exportFileNames = {
-  'firmas-individual': 'firmas-individuales.csv',
-  'firmas-masiva': 'firma-masiva.csv'
+  'firmas-individual': 'firmas-individuales.csv'
 };
 
 function openExportModal(tableKey) {
@@ -1781,7 +1695,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.toolbar-gear-wrap').forEach(initToolbarOptionsMenu);
   document.querySelectorAll('.toolbar-daterange-wrap').forEach(initDateRangePicker);
   initToolbarFilters(document.getElementById('tab-firmas-individual'));
-  initToolbarFilters(document.getElementById('tab-firmas-masiva'));
   initToolbarFilters(document.getElementById('section-certificados'));
   initToolbarFilters(document.getElementById('section-actividad'));
   initColumnConfig();
