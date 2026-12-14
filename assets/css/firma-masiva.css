@@ -672,7 +672,8 @@
 
 .hf-badge-cell { display: flex; justify-content: center; }
 .hf-actions-cell { display: flex; justify-content: center; }
-.hf-actions-kebab { justify-content: flex-start; padding-left: 9px; }
+.hf .table-scroll .fm-table th[data-col="acciones"] { text-align: center; }
+.hf .table-scroll .fm-table td[data-col="acciones"] { text-align: center; }
 
 /* Variante angosta de los modales (540 px) */
 .fm-modal.fm-modal-sm { width: 540px; }
