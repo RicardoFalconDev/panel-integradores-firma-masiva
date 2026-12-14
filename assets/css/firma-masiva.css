@@ -557,12 +557,16 @@
 #section-firma-masiva .fm-table tbody tr:last-child td { border-bottom: 0; }
 #section-firma-masiva .fm-table tbody tr:hover td { background: #f8f9fa; }
 
-/* Anchos de columna de la lista de lotes (el resto se reparte en Acciones) */
-#fm-lista-tabla th[data-col="lote"] { width: 181px; }
-#fm-lista-tabla th[data-col="fecha"] { width: 153px; }
-#fm-lista-tabla th[data-col="total"] { width: 175px; }
-#fm-lista-tabla th[data-col="certificado"] { width: 160px; }
-#fm-lista-tabla th[data-col="estado"] { width: 163px; }
+/* Anchos de columna de la lista de lotes: en porcentajes, para que se repartan bien en pantallas grandes */
+#fm-lista-tabla { table-layout: fixed; }
+#fm-lista-tabla th[data-col="lote"] { width: 16.4%; }
+#fm-lista-tabla th[data-col="fecha"] { width: 13.8%; }
+#fm-lista-tabla th[data-col="total"] { width: 15.8%; }
+#fm-lista-tabla th[data-col="certificado"] { width: 14.5%; }
+#fm-lista-tabla th[data-col="estado"] { width: 18.8%; }
+
+/* Detalle: Acciones con ancho fijo; las demás columnas se reparten el resto, así no queda un hueco enorme en pantallas grandes */
+#fm-detalle-tabla th:last-child { width: 295px; }
 
 #section-firma-masiva .badge { line-height: 21px; }
 

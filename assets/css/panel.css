@@ -178,6 +178,10 @@ body {
 
 .section {
   display: none;
+  /* En pantallas muy grandes el contenido no se estira: queda centrado con un ancho máximo */
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
   animation: fadeIn 0.2s ease-in;
 }
 
