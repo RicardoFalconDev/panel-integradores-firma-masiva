@@ -18,7 +18,8 @@
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/exit-modal.css">
   <link rel="stylesheet" href="assets/css/panel.css?v=29">
-  <link rel="stylesheet" href="assets/css/firma-masiva.css?v=14">
+  <link rel="stylesheet" href="assets/css/firma-masiva.css?v=18">
+  <link rel="stylesheet" href="assets/css/configuraciones.css?v=2">
   <link rel="stylesheet" href="assets/css/sdk-tokens.css?v=1">
   <link rel="stylesheet" href="assets/css/branding.css?v=66">
 </head>
@@ -145,10 +146,13 @@
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: FIRMAS -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section active" id="section-firmas">
-      <div class="section-header">
+    <section class="section hf active" id="section-firmas">
+      <div class="section-header section-header-with-action">
         <h2>Firmas</h2>
-        <p class="section-subtitle">Seguí el estado de cada firma digital.</p>
+        <button type="button" class="hf-export-btn" data-export-trigger data-table="firmas-individual">
+        <span class="icon">download</span>
+        <span>Exportar CSV</span>
+      </button>
       </div>
 
       <!-- TAB: VISTA INDIVIDUAL -->
@@ -157,13 +161,13 @@
           <div class="toolbar-v2">
             <div class="toolbar-search">
               <span class="icon">search</span>
-              <input type="text" placeholder="Buscar documentos" aria-label="Buscar documentos">
+              <input type="text" placeholder="Buscar" aria-label="Buscar">
             </div>
             <div class="toolbar-group">
-              <div class="toolbar-daterange-wrap" data-instance="firmas-individual">
+              <div class="toolbar-daterange-wrap" data-instance="firmas-individual" data-filter-key="fecha">
                 <button type="button" class="toolbar-pill toolbar-date-btn" data-daterange-trigger>
                   <span class="icon">calendar_today</span>
-                  <span class="date-range-label">Seleccionar fechas</span>
+                  <span class="date-range-label">Seleccionar fecha</span>
                 </button>
                 <div class="date-range-popover" data-daterange-popover style="display: none;">
                   <div class="calendar-row">
@@ -212,16 +216,10 @@
               <div class="toolbar-filter-item" data-filter-key="certificado">
                 <select class="toolbar-pill toolbar-select" aria-label="Certificado" data-filter-attr="certificado">
                   <option value="">Certificado</option>
-                  <option value="isaac">Isaac Meneses</option>
-                  <option value="maria">María González</option>
-                  <option value="carlos">Carlos López</option>
-                  <option value="ana">Ana Rodríguez</option>
+                  <option value="fisica">Persona Física</option>
+                  <option value="juridica">Persona Jurídica</option>
                 </select>
               </div>
-              <button type="button" class="toolbar-pill toolbar-export-btn" data-export-trigger data-table="firmas-individual">
-                <span class="icon">download</span>
-                <span>Exportar CSV</span>
-              </button>
               <div class="toolbar-gear-wrap" data-instance="firmas-individual">
                 <button type="button" class="toolbar-icon-btn" data-gear-trigger aria-label="Más opciones">
                   <span class="icon">settings</span>
@@ -246,23 +244,19 @@
             </div>
           </div>
 
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-col="documento">Nombre del documento</th>
-                <th data-col="fecha">Fecha de firma</th>
-                <th data-col="certificado">Certificado</th>
-                <th data-col="estado">Estado</th>
-                <th data-col="acciones">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Rows populated by JS -->
-            </tbody>
-          </table>
+          <div class="table-scroll">
+            <table class="data-table fm-table hf-wide" style="min-width: 1300px;">
+              <thead>
+                <tr><th data-col="customId" style="width:104px">Custom ID</th><th data-col="documento" style="width:245px">Nombre del documento</th><th data-col="fecha" style="width:153px">Fecha de firma</th><th data-col="nombre" style="width:160px">Nombre</th><th data-col="cuil" style="width:139px">CUIL/CUIT</th><th data-col="certificado" style="width:148px">Certificado</th><th data-col="estado" style="width:180px">Estado</th><th data-col="acciones" style="width:170px">Acciones</th></tr>
+              </thead>
+              <tbody>
+                <!-- Rows populated by JS -->
+              </tbody>
+            </table>
+          </div>
 
           <div class="pagination-v2">
-            <span class="pagination-info">1-5 de 5 resultados</span>
+            <span class="pagination-info">1-9 de 9 resultados</span>
             <div class="pagination-controls">
               <button class="page-nav-btn" aria-label="Primera página" disabled><span class="icon">keyboard_double_arrow_left</span></button>
               <button class="page-nav-btn" aria-label="Página anterior" disabled><span class="icon">chevron_left</span></button>
@@ -279,7 +273,7 @@
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: FIRMA MASIVA (visualizador: la firma se hace por API) -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section" id="section-firma-masiva">
+    <section class="section hf" id="section-firma-masiva">
 
       <!-- VISTA GENERAL: lotes -->
       <div class="fm-view" id="firma-masiva-lista">
@@ -458,80 +452,86 @@
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: CERTIFICADOS -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section" id="section-certificados">
-      <div class="section-header">
+    <section class="section hf" id="section-certificados">
+      <div class="section-header section-header-with-action">
         <h2>Certificados</h2>
-        <p class="section-subtitle">Consultá y gestioná los certificados emitidos.</p>
+        <button type="button" class="hf-export-btn" data-export-trigger data-table="certificados">
+        <span class="icon">download</span>
+        <span>Exportar CSV</span>
+      </button>
       </div>
 
       <div class="table-wrapper">
         <div class="toolbar-v2">
-          <div class="toolbar-search">
-            <span class="icon">search</span>
-            <input type="text" placeholder="Buscar certificados" aria-label="Buscar certificados">
-          </div>
-          <div class="toolbar-group">
-            <div class="toolbar-filter-item" data-filter-key="estado">
-              <select class="toolbar-pill toolbar-select" aria-label="Estado" data-filter-attr="estado">
-                <option value="">Estado</option>
-                <option value="activo">Activo</option>
-                <option value="revocado">Revocado</option>
-                <option value="vencido">Vencido</option>
-              </select>
+            <div class="toolbar-search">
+              <span class="icon">search</span>
+              <input type="text" placeholder="Buscar" aria-label="Buscar">
             </div>
-            <div class="toolbar-gear-wrap" data-instance="certificados">
-              <button type="button" class="toolbar-icon-btn" data-gear-trigger aria-label="Más opciones">
-                <span class="icon">settings</span>
-              </button>
-              <div class="toolbar-options-menu" data-gear-menu style="display: none;">
-                <button type="button" class="toolbar-option-item" data-action="filtros">
-                  <span class="toolbar-option-left">
-                    <span class="icon">tune</span>
-                    <span>Filtros</span>
-                  </span>
-                  <span class="icon">chevron_right</span>
+            <div class="toolbar-group">
+              <div class="toolbar-filter-item" data-filter-key="estado">
+                <select class="toolbar-pill toolbar-select" aria-label="Estado" data-filter-attr="estado">
+                  <option value="">Estado</option>
+                  <option value="activo">Activo</option>
+                  <option value="por-vencer">Por vencer</option>
+                  <option value="vencido">Vencido</option>
+                  <option value="revocado">Revocado</option>
+                </select>
+              </div>
+              <div class="toolbar-gear-wrap" data-instance="certificados">
+                <button type="button" class="toolbar-icon-btn" data-gear-trigger aria-label="Más opciones">
+                  <span class="icon">settings</span>
                 </button>
-                <button type="button" class="toolbar-option-item" data-action="columnas">
-                  <span class="toolbar-option-left">
-                    <span class="icon">view_column</span>
-                    <span>Columnas</span>
-                  </span>
-                  <span class="icon">chevron_right</span>
-                </button>
+                <div class="toolbar-options-menu" data-gear-menu style="display: none;">
+                  <button type="button" class="toolbar-option-item" data-action="filtros">
+                    <span class="toolbar-option-left">
+                      <span class="icon">tune</span>
+                      <span>Filtros</span>
+                    </span>
+                    <span class="icon">chevron_right</span>
+                  </button>
+                  <button type="button" class="toolbar-option-item" data-action="columnas">
+                    <span class="toolbar-option-left">
+                      <span class="icon">view_column</span>
+                      <span>Columnas</span>
+                    </span>
+                    <span class="icon">chevron_right</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
+
+        <div class="table-scroll">
+          <table class="data-table fm-table">
+            <thead>
+              <tr><th data-col="customId" style="width:104px">Custom ID</th><th data-col="nombre" style="width:160px">Nombre</th><th data-col="cuil" style="width:139px">CUIL/CUIT</th><th data-col="emision" style="width:124px">Emisión</th><th data-col="vencimiento" style="width:132px">Vencimiento</th><th data-col="tipo" style="width:169px">Tipo</th><th data-col="estado" style="width:127px">Estado</th><th data-col="acciones">Acciones</th></tr>
+            </thead>
+            <tbody>
+              <!-- Rows populated by JS -->
+            </tbody>
+          </table>
         </div>
 
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th data-col="nombre">Nombre</th>
-              <th data-col="cuil">CUIL</th>
-              <th data-col="vencimiento">Vencimiento</th>
-              <th data-col="emision">Emisión</th>
-              <th data-col="pin">PIN de revocación</th>
-              <th data-col="serie">Nro de serie</th>
-              <th data-col="estado">Estado</th>
-              <th data-col="acciones">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Rows populated by JS -->
-          </tbody>
-        </table>
+        <div class="pagination-v2">
+            <span class="pagination-info">1-9 de 9 resultados</span>
+            <div class="pagination-controls">
+              <button class="page-nav-btn" aria-label="Primera página" disabled><span class="icon">keyboard_double_arrow_left</span></button>
+              <button class="page-nav-btn" aria-label="Página anterior" disabled><span class="icon">chevron_left</span></button>
+              <button class="page-num-btn active">1</button>
+              <button class="page-nav-btn" aria-label="Página siguiente" disabled><span class="icon">chevron_right</span></button>
+              <button class="page-nav-btn" aria-label="Última página" disabled><span class="icon">keyboard_double_arrow_right</span></button>
+            </div>
+          </div>
       </div>
+
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: USUARIOS -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section" id="section-usuarios">
+    <section class="section hf" id="section-usuarios">
       <div class="section-header section-header-with-action">
-        <div>
-          <h2>Equipo</h2>
-          <p class="section-subtitle">Administrá el tipo de rol de los miembros del equipo.</p>
-        </div>
+        <h2>Equipo</h2>
         <button class="btn-primary" id="btn-invite-user" style="width: auto;">
           <span>Invitar al equipo</span>
         </button>
@@ -539,125 +539,205 @@
 
       <div class="table-wrapper">
         <div class="toolbar-v2">
-          <div class="toolbar-search">
-            <span class="icon">search</span>
-            <input type="text" placeholder="Buscar usuarios" aria-label="Buscar usuarios">
+            <div class="toolbar-search">
+              <span class="icon">search</span>
+              <input type="text" placeholder="Buscar" aria-label="Buscar">
+            </div>
+            <div class="toolbar-group">
+              <div class="toolbar-daterange-wrap" data-instance="usuarios" data-filter-key="fecha">
+                <button type="button" class="toolbar-pill toolbar-date-btn" data-daterange-trigger>
+                  <span class="icon">calendar_today</span>
+                  <span class="date-range-label">Seleccionar fecha</span>
+                </button>
+                <div class="date-range-popover" data-daterange-popover style="display: none;">
+                  <div class="calendar-row">
+                    <div class="calendar-panel" data-panel="start">
+                      <div class="calendar-dropdown">
+                        <select class="calendar-year-select" aria-label="Año (desde)"></select>
+                        <select class="calendar-month-select" aria-label="Mes (desde)"></select>
+                      </div>
+                      <div class="calendar-weekdays">
+                        <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+                      </div>
+                      <div class="calendar-grid"></div>
+                    </div>
+                    <button type="button" class="calendar-swap-btn" data-daterange-swap aria-label="Intercambiar meses">
+                      <span class="icon">swap_horiz</span>
+                    </button>
+                    <div class="calendar-panel" data-panel="end">
+                      <div class="calendar-dropdown">
+                        <select class="calendar-year-select" aria-label="Año (hasta)"></select>
+                        <select class="calendar-month-select" aria-label="Mes (hasta)"></select>
+                      </div>
+                      <div class="calendar-weekdays">
+                        <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+                      </div>
+                      <div class="calendar-grid"></div>
+                    </div>
+                  </div>
+                  <div class="calendar-footer">
+                    <button type="button" class="btn-cancel-pill" data-daterange-cancel>
+                      <span>Cancelar</span>
+                    </button>
+                    <button type="button" class="btn-accept-pill" data-daterange-apply>
+                      <span>Aceptar</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="toolbar-filter-item" data-filter-key="estado">
+                <select class="toolbar-pill toolbar-select" aria-label="Estado" data-filter-attr="estado">
+                  <option value="">Estado</option>
+                  <option value="activo">Activo</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="por-firmar">Por firmar</option>
+                </select>
+              </div>
+              <div class="toolbar-gear-wrap" data-instance="usuarios">
+                <button type="button" class="toolbar-icon-btn" data-gear-trigger aria-label="Más opciones">
+                  <span class="icon">settings</span>
+                </button>
+                <div class="toolbar-options-menu" data-gear-menu style="display: none;">
+                  <button type="button" class="toolbar-option-item" data-action="filtros">
+                    <span class="toolbar-option-left">
+                      <span class="icon">tune</span>
+                      <span>Filtros</span>
+                    </span>
+                    <span class="icon">chevron_right</span>
+                  </button>
+                  <button type="button" class="toolbar-option-item" data-action="columnas">
+                    <span class="toolbar-option-left">
+                      <span class="icon">view_column</span>
+                      <span>Columnas</span>
+                    </span>
+                    <span class="icon">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
+
+        <div class="table-scroll">
+          <table class="data-table fm-table">
+            <thead>
+              <tr><th data-col="nombre" style="width:181px">Nombre</th><th data-col="email" style="width:245px">Mail</th><th data-col="invitacion" style="width:153px">Fecha de invitación</th><th data-col="rol" style="width:199px">Rol</th><th data-col="estado" style="width:228px">Estado</th><th data-col="acciones">Acciones</th></tr>
+            </thead>
+            <tbody>
+              <!-- Rows populated by JS -->
+            </tbody>
+          </table>
         </div>
 
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th data-col="nombre">Nombre</th>
-              <th data-col="email">Email</th>
-              <th data-col="invitacion">Fecha de invitación</th>
-              <th data-col="rol">Rol</th>
-              <th data-col="acciones">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Rows populated by JS -->
-          </tbody>
-        </table>
+        <div class="pagination-v2">
+            <span class="pagination-info">1-9 de 9 resultados</span>
+            <div class="pagination-controls">
+              <button class="page-nav-btn" aria-label="Primera página" disabled><span class="icon">keyboard_double_arrow_left</span></button>
+              <button class="page-nav-btn" aria-label="Página anterior" disabled><span class="icon">chevron_left</span></button>
+              <button class="page-num-btn active">1</button>
+              <button class="page-nav-btn" aria-label="Página siguiente" disabled><span class="icon">chevron_right</span></button>
+              <button class="page-nav-btn" aria-label="Última página" disabled><span class="icon">keyboard_double_arrow_right</span></button>
+            </div>
+          </div>
       </div>
+
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: ACTIVIDAD -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section" id="section-actividad">
+    <section class="section hf" id="section-actividad">
       <div class="section-header">
         <h2>Actividad</h2>
-        <p class="section-subtitle">Revisá los inicios de sesión de tu equipo.</p>
       </div>
 
       <div class="table-wrapper">
         <div class="toolbar-v2">
-          <div class="toolbar-search">
-            <span class="icon">search</span>
-            <input type="text" placeholder="Buscar por usuario" aria-label="Buscar por usuario">
-          </div>
-          <div class="toolbar-group">
-            <div class="toolbar-daterange-wrap" data-instance="actividad">
-              <button type="button" class="toolbar-pill toolbar-date-btn" data-daterange-trigger>
-                <span class="icon">calendar_today</span>
-                <span class="date-range-label">Seleccionar fechas</span>
-              </button>
-              <div class="date-range-popover" data-daterange-popover style="display: none;">
-                <div class="calendar-row">
-                  <div class="calendar-panel" data-panel="start">
-                    <div class="calendar-dropdown">
-                      <select class="calendar-year-select" aria-label="Año (desde)"></select>
-                      <select class="calendar-month-select" aria-label="Mes (desde)"></select>
+            <div class="toolbar-search">
+              <span class="icon">search</span>
+              <input type="text" placeholder="Buscar" aria-label="Buscar">
+            </div>
+            <div class="toolbar-group">
+              <div class="toolbar-daterange-wrap" data-instance="actividad" data-filter-key="fecha">
+                <button type="button" class="toolbar-pill toolbar-date-btn" data-daterange-trigger>
+                  <span class="icon">calendar_today</span>
+                  <span class="date-range-label">Seleccionar fecha</span>
+                </button>
+                <div class="date-range-popover" data-daterange-popover style="display: none;">
+                  <div class="calendar-row">
+                    <div class="calendar-panel" data-panel="start">
+                      <div class="calendar-dropdown">
+                        <select class="calendar-year-select" aria-label="Año (desde)"></select>
+                        <select class="calendar-month-select" aria-label="Mes (desde)"></select>
+                      </div>
+                      <div class="calendar-weekdays">
+                        <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+                      </div>
+                      <div class="calendar-grid"></div>
                     </div>
-                    <div class="calendar-weekdays">
-                      <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+                    <button type="button" class="calendar-swap-btn" data-daterange-swap aria-label="Intercambiar meses">
+                      <span class="icon">swap_horiz</span>
+                    </button>
+                    <div class="calendar-panel" data-panel="end">
+                      <div class="calendar-dropdown">
+                        <select class="calendar-year-select" aria-label="Año (hasta)"></select>
+                        <select class="calendar-month-select" aria-label="Mes (hasta)"></select>
+                      </div>
+                      <div class="calendar-weekdays">
+                        <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+                      </div>
+                      <div class="calendar-grid"></div>
                     </div>
-                    <div class="calendar-grid"></div>
                   </div>
-                  <button type="button" class="calendar-swap-btn" data-daterange-swap aria-label="Intercambiar meses">
-                    <span class="icon">swap_horiz</span>
-                  </button>
-                  <div class="calendar-panel" data-panel="end">
-                    <div class="calendar-dropdown">
-                      <select class="calendar-year-select" aria-label="Año (hasta)"></select>
-                      <select class="calendar-month-select" aria-label="Mes (hasta)"></select>
-                    </div>
-                    <div class="calendar-weekdays">
-                      <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
-                    </div>
-                    <div class="calendar-grid"></div>
+                  <div class="calendar-footer">
+                    <button type="button" class="btn-cancel-pill" data-daterange-cancel>
+                      <span>Cancelar</span>
+                    </button>
+                    <button type="button" class="btn-accept-pill" data-daterange-apply>
+                      <span>Aceptar</span>
+                    </button>
                   </div>
-                </div>
-                <div class="calendar-footer">
-                  <button type="button" class="btn-cancel-pill" data-daterange-cancel>
-                    <span>Cancelar</span>
-                  </button>
-                  <button type="button" class="btn-accept-pill" data-daterange-apply>
-                    <span>Aceptar</span>
-                  </button>
                 </div>
               </div>
-            </div>
-            <div class="toolbar-filter-item" data-filter-key="usuario">
-              <select class="toolbar-pill toolbar-select" aria-label="Usuario" data-filter-attr="usuario">
-                <option value="">Usuario</option>
-                <option value="isaac">Isaac Meneses</option>
-                <option value="maria">María González</option>
-                <option value="carlos">Carlos López</option>
-                <option value="ana">Ana Rodríguez</option>
-              </select>
+              <div class="toolbar-filter-item" data-filter-key="usuario">
+                <select class="toolbar-pill toolbar-select" aria-label="Usuario" data-filter-attr="usuario">
+                  <option value="">Usuario</option>
+                  <option value="maria">Maria Gonzalez</option>
+                  <option value="juan">Juan Perez</option>
+                  <option value="laura">Laura Martinez</option>
+                  <option value="carlos">Carlos Ramirez</option>
+                  <option value="ana">Ana Jimenez</option>
+                  <option value="claudia">Claudia Vega</option>
+                  <option value="ricardo">Ricardo Torres</option>
+                  <option value="patricia">Patricia Ortiz</option>
+                  <option value="jorge">Jorge Ruiz</option>
+                </select>
+              </div>
             </div>
           </div>
-        </div>
 
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th data-col="usuario">Usuario</th>
-              <th data-col="fecha">Fecha y hora</th>
-              <th data-col="ip">IP</th>
-              <th data-col="origen">Origen</th>
-              <th data-col="dispositivo">Dispositivo</th>
-              <th data-col="acciones">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Rows populated by JS -->
-          </tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table fm-table">
+            <thead>
+              <tr><th data-col="usuario" style="width:224px">Usuario</th><th data-col="fecha" style="width:224px">Fecha y hora</th><th data-col="ip" style="width:224px">IP</th><th data-col="origen" style="width:224px">Origen</th><th data-col="dispositivo">Dispositivo</th></tr>
+            </thead>
+            <tbody>
+              <!-- Rows populated by JS -->
+            </tbody>
+          </table>
+        </div>
 
         <div class="pagination-v2">
-          <span class="pagination-info">1-6 de 6 resultados</span>
-          <div class="pagination-controls">
-            <button class="page-nav-btn" aria-label="Primera página" disabled><span class="icon">keyboard_double_arrow_left</span></button>
-            <button class="page-nav-btn" aria-label="Página anterior" disabled><span class="icon">chevron_left</span></button>
-            <button class="page-num-btn active">1</button>
-            <button class="page-nav-btn" aria-label="Página siguiente" disabled><span class="icon">chevron_right</span></button>
-            <button class="page-nav-btn" aria-label="Última página" disabled><span class="icon">keyboard_double_arrow_right</span></button>
+            <span class="pagination-info">1-9 de 9 resultados</span>
+            <div class="pagination-controls">
+              <button class="page-nav-btn" aria-label="Primera página" disabled><span class="icon">keyboard_double_arrow_left</span></button>
+              <button class="page-nav-btn" aria-label="Página anterior" disabled><span class="icon">chevron_left</span></button>
+              <button class="page-num-btn active">1</button>
+              <button class="page-nav-btn" aria-label="Página siguiente" disabled><span class="icon">chevron_right</span></button>
+              <button class="page-nav-btn" aria-label="Última página" disabled><span class="icon">keyboard_double_arrow_right</span></button>
+            </div>
           </div>
-        </div>
       </div>
+
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -744,10 +824,164 @@
     <!-- ═══════════════════════════════════════════════════════════════ -->
     <!-- SECCIÓN: PERSONALIZACIÓN -->
     <!-- ═══════════════════════════════════════════════════════════════ -->
-    <section class="section" id="section-configuraciones">
-      <div class="section-header">
+    <section class="section cfg" id="section-configuraciones">
+      <div class="cfg-header">
         <h2>Configuraciones</h2>
-        <p class="section-subtitle">Esta sección no forma parte de este prototipo.</p>
+        <p>Revisá tu alcance y administrá la conexión técnica con Lakaut.</p>
+      </div>
+
+      <!-- Datos de la integración -->
+      <div class="cfg-summary">
+        <div class="cfg-card cfg-card-int">
+          <div class="cfg-int-info">
+            <span class="badge success cfg-badge-sm">Activo</span>
+            <span class="cfg-label cfg-label-top">Nombre de la integración</span>
+            <strong class="cfg-int-name">Nexus Provider DEV Gate</strong>
+            <span class="cfg-int-slug">nexus-provider-gate</span>
+            <span class="cfg-env">Entorno PREPROD</span>
+          </div>
+          <div class="cfg-logo">
+            <span class="cfg-logo-mark" aria-hidden="true">YPF</span>
+            <button type="button" class="cfg-link-btn" id="cfg-cambiar-logo">Cambiar logo</button>
+          </div>
+        </div>
+
+        <div class="cfg-card cfg-card-contract">
+          <span class="cfg-label">Empresa / contrato</span>
+          <strong class="cfg-contract-name">dev-synthetic-nexus-provider-gate</strong>
+          <span class="cfg-hint">X-Integrator-Id · PREPROD</span>
+          <div class="cfg-code">
+            <code id="cfg-integrator-id">8d0c7c1e-2ab2-4a2eb004-202608200001</code>
+            <button type="button" class="cfg-copy-btn" id="cfg-copiar-id">
+              <span class="icon" aria-hidden="true">content_copy</span>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cfg-card cfg-card-owner">
+          <span class="cfg-label">Responsable técnico</span>
+          <strong class="cfg-owner-mail">dev-admin@lakaut.invalid</strong>
+          <span class="cfg-owner-user">dev-admin</span>
+        </div>
+      </div>
+
+      <!-- Conexión con Lakaut -->
+      <div class="cfg-card cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h3>Conexión con Lakaut</h3>
+            <p>Configurá desde dónde se abrirá la Hosted UI y dónde recibirás los eventos.</p>
+          </div>
+          <div class="cfg-chips">
+            <span class="badge neutral cfg-badge-sm">Config v3</span>
+            <span class="badge success cfg-badge-sm">Activo</span>
+          </div>
+        </div>
+
+        <div class="cfg-conn">
+          <div class="cfg-box">
+            <h4>Dominios permitidos</h4>
+            <p class="cfg-box-desc">Agregá un origen HTTPS por línea.</p>
+            <label class="cfg-field-label" for="cfg-origenes">Orígenes de la Hosted UI</label>
+            <textarea class="cfg-textarea" id="cfg-origenes" aria-describedby="cfg-origenes-error"></textarea>
+            <p class="cfg-error" id="cfg-origenes-error">Ingresá al menos un origen HTTPS completo, uno por línea.</p>
+          </div>
+          <div class="cfg-box">
+            <div class="cfg-box-head">
+              <div>
+                <h4>Webhook backend</h4>
+                <p class="cfg-box-desc">Lakaut enviará aquí las novedades de cada sesión.</p>
+              </div>
+              <span class="badge neutral cfg-badge-sm" id="cfg-webhook-estado">No configurado</span>
+            </div>
+            <label class="cfg-field-label cfg-field-label-sp" for="cfg-webhook">URL HTTPS</label>
+            <input class="cfg-input" id="cfg-webhook" type="url" placeholder="https://cliente.example/webhooks/lakaut">
+            <p class="cfg-error" id="cfg-webhook-error" hidden>Ingresá una URL HTTPS completa.</p>
+          </div>
+        </div>
+
+        <hr class="cfg-divider">
+        <div class="cfg-foot">
+          <button type="button" class="cfg-pill-btn" id="cfg-guardar">Guardar configuración</button>
+        </div>
+      </div>
+
+      <!-- Qué puede usar tu integración -->
+      <div class="cfg-card cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h3>Qué puede usar tu integración</h3>
+            <p>En cada sesión tu backend elige una de estas combinaciones. El alcance lo administra Lakaut según tu acuerdo comercial.</p>
+          </div>
+        </div>
+        <div class="cfg-empty">
+          <span class="cfg-empty-icon" aria-hidden="true"><span class="icon">layers</span></span>
+          <strong>No hay recorridos contratados para esta integración.</strong>
+          <span>Cuando los tengas, lo vas a encontrar acá.</span>
+        </div>
+        <hr class="cfg-divider">
+        <div class="cfg-packages">
+          <strong>Paquetes habilitados</strong>
+          <span>Ninguno</span>
+        </div>
+      </div>
+
+      <!-- Operación de entregas -->
+      <div class="cfg-card cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h3>Operación de entregas</h3>
+            <p>Consultá un evento técnico. El reintento manual sólo se habilita cuando la entrega automática quedó agotada y requiere MFA reciente.</p>
+          </div>
+        </div>
+        <label class="cfg-field-label" for="cfg-event-id">Event ID</label>
+        <div class="cfg-event-row">
+          <input class="cfg-input" id="cfg-event-id" type="text" placeholder="00000000-0000-0000-0000-000000000000">
+          <button type="button" class="cfg-pill-btn cfg-pill-btn-sm" id="cfg-consultar">Consultar estado</button>
+        </div>
+      </div>
+
+      <!-- Credenciales técnicas -->
+      <div class="cfg-card cfg-panel">
+        <div class="cfg-panel-head">
+          <div>
+            <h3>Credenciales técnicas</h3>
+            <p>Generá y rotá accesos para tu backend.</p>
+          </div>
+        </div>
+
+        <div class="cfg-tiles">
+          <div class="cfg-tile">
+            <span class="cfg-tile-icon" aria-hidden="true"><span class="icon">key</span></span>
+            <div class="cfg-tile-text">
+              <strong>API key SDK</strong>
+              <span>Para llamadas backend.</span>
+            </div>
+            <button type="button" class="cfg-gen-btn cfg-gen-btn-fill" data-credencial="SDK API">Generar</button>
+          </div>
+          <div class="cfg-tile">
+            <span class="cfg-tile-icon cfg-tile-icon-violet" aria-hidden="true"><span class="icon">deployed_code</span></span>
+            <div class="cfg-tile-text">
+              <strong>Acceso Nexus</strong>
+              <span>Para instalar paquetes.</span>
+            </div>
+            <button type="button" class="cfg-gen-btn cfg-gen-btn-line" data-credencial="Nexus">Generar</button>
+          </div>
+        </div>
+
+        <table class="data-table fm-table cfg-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Identificador</th>
+              <th>Fecha de creación</th>
+              <th class="col-center">Estado</th>
+              <th class="col-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cfg-credenciales"><!-- Filas cargadas por JS --></tbody>
+        </table>
       </div>
     </section>
 
@@ -1020,164 +1254,110 @@
 
 <!-- MODALS -->
 
-<!-- Modal: Invitar Usuario -->
-<div class="modal" id="modal-invite" style="display: none;">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3>Invitar usuario</h3>
-      <button class="modal-close" type="button" aria-label="Cerrar">
-        <span class="icon">close</span>
-      </button>
+<!-- Modal: Invitar al equipo -->
+<div class="modal fm-overlay" id="modal-invite" style="display: none;">
+  <form class="fm-modal fm-modal-sm" id="form-invite-user" role="dialog" aria-modal="true" aria-label="Invitar al equipo">
+    <div class="fm-modal-head">
+      <h3>Invitar al equipo</h3>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
     </div>
-    <div class="modal-body">
-      <form id="form-invite-user">
-        <div class="field-group">
-          <label class="field-label">Email (obligatorio)</label>
-          <div class="input-wrap">
-            <input type="email" placeholder="usuario@empresa.com" required>
-          </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body">
+      <div class="fm-field">
+        <label class="fm-field-label" for="invite-email">Email</label>
+        <input class="fm-input" id="invite-email" type="email" required>
+      </div>
+      <div class="fm-field">
+        <label class="fm-field-label" for="invite-rol">Rol</label>
+        <div class="fm-select-field">
+          <select id="invite-rol" required>
+            <option value="" disabled selected>Seleccionar</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Colaborador">Colaborador</option>
+          </select>
         </div>
-        <div class="field-group">
-          <label class="field-label">Rol (obligatorio)</label>
-          <div class="sel-wrap">
-            <select class="field-select" required>
-              <option value="">Seleccionar rol</option>
-              <option value="admin">Administrador</option>
-              <option value="collab">Colaborador</option>
-            </select>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="submit" class="btn-primary" style="flex: 1;">
-            <span>Invitar</span>
-          </button>
-          <button type="button" class="btn-outline modal-close" style="flex: 1;">
-            <span>Cancelar</span>
-          </button>
-        </div>
-      </form>
+      </div>
     </div>
-  </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="submit" class="btn-primary fm-btn-sm"><span>Enviar invitación</span></button>
+      <button type="button" class="btn-outline fm-btn-sm modal-close"><span>Cancelar</span></button>
+    </div>
+  </form>
 </div>
 
 <!-- Modal: Configurar Columnas -->
-<div class="modal" id="modal-columns" style="display: none;">
-  <div class="modal-content">
-    <div class="modal-header">
+<div class="modal fm-overlay" id="modal-columns" style="display: none;">
+  <div class="fm-modal fm-modal-sm" role="dialog" aria-modal="true" aria-label="Configurar columnas">
+    <div class="fm-modal-head">
       <h3>Configurar columnas</h3>
-      <button class="modal-close" type="button" aria-label="Cerrar">
-        <span class="icon">close</span>
-      </button>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
     </div>
-    <div class="modal-body">
-      <p class="modal-subtitle">Elegí qué columnas mostrar y arrastralas para cambiar el orden.</p>
-      <div class="columns-config" id="columns-config-list">
-        <!-- Column items cargados por JS según la tabla -->
-      </div>
-      <div class="btn-row btn-row-stacked">
-        <button type="button" class="btn-primary" id="btn-save-columns">
-          <span>Guardar</span>
-        </button>
-        <button type="button" class="btn-outline modal-close">
-          <span>Cancelar</span>
-        </button>
-      </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body">
+      <p class="fm-modal-text">Elegí qué columnas mostrar y arrastralas para cambiar el orden.</p>
+      <div class="fm-check-list" id="columns-config-list"><!-- Columnas cargadas por JS según la tabla --></div>
+    </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="button" class="btn-primary fm-btn-sm" id="btn-save-columns"><span>Guardar cambios</span></button>
+      <button type="button" class="btn-outline fm-btn-sm modal-close"><span>Cancelar</span></button>
     </div>
   </div>
 </div>
 
 <!-- Modal: Configurar Filtros -->
-<div class="modal" id="modal-filters-config" style="display: none;">
-  <div class="modal-content">
-    <div class="modal-header">
+<div class="modal fm-overlay" id="modal-filters-config" style="display: none;">
+  <div class="fm-modal fm-modal-sm" role="dialog" aria-modal="true" aria-label="Configurar filtros">
+    <div class="fm-modal-head">
       <h3>Configurar filtros</h3>
-      <button class="modal-close" type="button" aria-label="Cerrar">
-        <span class="icon">close</span>
-      </button>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
     </div>
-    <div class="modal-body">
-      <p class="modal-subtitle">Elegí qué filtros preestablecidos mostrar en esta tabla.</p>
-      <div class="columns-config" id="filters-config-list">
-        <!-- Filtros cargados por JS según la tabla -->
-      </div>
-      <div class="btn-row btn-row-stacked">
-        <button type="button" class="btn-primary" id="btn-save-filters-config">
-          <span>Guardar</span>
-        </button>
-        <button type="button" class="btn-outline modal-close">
-          <span>Cancelar</span>
-        </button>
-      </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body">
+      <p class="fm-modal-text">Elegí qué filtros preestablecidos mostrar en esta tabla.</p>
+      <div class="fm-check-list" id="filters-config-list"><!-- Filtros cargados por JS según la tabla --></div>
+    </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="button" class="btn-primary fm-btn-sm" id="btn-save-filters-config"><span>Guardar cambios</span></button>
+      <button type="button" class="btn-outline fm-btn-sm modal-close"><span>Cancelar</span></button>
     </div>
   </div>
 </div>
 
 <!-- Modal: Exportar CSV -->
-<div class="modal" id="modal-export-csv" style="display: none;">
-  <div class="modal-content">
-    <div class="modal-header">
+<div class="modal fm-overlay" id="modal-export-csv" style="display: none;">
+  <div class="fm-modal fm-modal-sm" role="dialog" aria-modal="true" aria-label="Exportar CSV">
+    <div class="fm-modal-head">
       <h3>Exportar CSV</h3>
-      <button class="modal-close" type="button" aria-label="Cerrar">
-        <span class="icon">close</span>
-      </button>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
     </div>
-    <div class="modal-body">
-      <p class="modal-subtitle">Elegí qué datos incluir en el archivo.</p>
-
-      <p class="export-section-label">Alcance</p>
-      <div class="columns-config" id="export-scope-list">
-        <label class="column-item">
-          <input type="radio" name="export-scope" value="todos" checked>
-          <span>Todos los resultados</span>
-        </label>
-        <label class="column-item">
-          <input type="radio" name="export-scope" value="filtrado">
-          <span>Solo resultados filtrados</span>
-        </label>
+    <hr class="fm-divider">
+    <div class="fm-modal-body">
+      <div class="fm-modal-section">
+        <h4>Columnas</h4>
+        <p class="fm-modal-text fm-modal-text-sm">Elegí qué datos incluir en el archivo.</p>
       </div>
-
-      <p class="export-section-label">Rango de fechas (opcional)</p>
-      <div class="export-date-range">
-        <div class="export-date-field">
-          <label for="export-date-from">Desde</label>
-          <input type="date" id="export-date-from">
-        </div>
-        <div class="export-date-field">
-          <label for="export-date-to">Hasta</label>
-          <input type="date" id="export-date-to">
-        </div>
-      </div>
-
-      <p class="export-section-label">Columnas a incluir</p>
-      <div class="columns-config" id="export-columns-list">
-        <!-- Checkboxes cargados por JS según la tabla -->
-      </div>
-
-      <div class="btn-row btn-row-stacked">
-        <button type="button" class="btn-primary" id="btn-confirm-export-csv">
-          <span>Descargar CSV</span>
-        </button>
-        <button type="button" class="btn-outline modal-close">
-          <span>Cancelar</span>
-        </button>
-      </div>
+      <div class="fm-check-list" id="export-columns-list"><!-- Columnas cargadas por JS según la tabla --></div>
+    </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="button" class="btn-primary fm-btn-sm" id="btn-confirm-export-csv"><span>Descargar CSV</span></button>
+      <button type="button" class="btn-outline fm-btn-sm modal-close"><span>Cancelar</span></button>
     </div>
   </div>
 </div>
 
 <!-- Modal: Menu de Usuario (⋯) -->
 <div class="modal modal-transparent" id="modal-user-menu" style="display: none;">
-  <div class="modal-content modal-actions">
-    <button class="action-item" data-action="editar-datos">
-      <span class="icon">edit</span>
-      <span>Editar datos</span>
-    </button>
+  <div class="modal-content modal-actions hf-menu">
     <button class="action-item" data-action="cambiar-rol">
-      <span class="icon">manage_accounts</span>
+      <span class="hf-menu-icon"><span class="icon">manage_accounts</span></span>
       <span>Cambiar rol</span>
     </button>
     <button class="action-item danger" data-action="eliminar-usuario">
-      <span class="icon">delete</span>
+      <span class="hf-menu-icon"><span class="icon">delete</span></span>
       <span>Eliminar usuario</span>
     </button>
   </div>
@@ -1226,54 +1406,48 @@
 </div>
 
 <!-- Modal: Cambiar Rol -->
-<div class="modal" id="modal-change-role" style="display: none;">
-  <div class="modal-content">
-    <div class="modal-header">
+<div class="modal fm-overlay" id="modal-change-role" style="display: none;">
+  <form class="fm-modal fm-modal-sm" id="form-change-role" role="dialog" aria-modal="true" aria-label="Cambiar rol">
+    <div class="fm-modal-head">
       <h3>Cambiar rol</h3>
-      <button class="modal-close" type="button" aria-label="Cerrar">
-        <span class="icon">close</span>
-      </button>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
     </div>
-    <div class="modal-body">
-      <form id="form-change-role">
-        <div class="field-group">
-          <label class="field-label">Rol</label>
-          <div class="sel-wrap">
-            <select class="field-select selected" id="change-role-select" required>
-              <option value="Administrador">Administrador</option>
-              <option value="Colaborador">Colaborador</option>
-            </select>
-          </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body">
+      <div class="fm-field">
+        <label class="fm-field-label" for="change-role-select">Rol</label>
+        <div class="fm-select-field">
+          <select id="change-role-select" required>
+            <option value="Administrador">Administrador</option>
+            <option value="Colaborador">Colaborador</option>
+          </select>
         </div>
-        <div class="btn-row">
-          <button type="submit" class="btn-primary" style="flex: 1;">
-            <span>Guardar</span>
-          </button>
-          <button type="button" class="btn-outline modal-close" style="flex: 1;">
-            <span>Cancelar</span>
-          </button>
-        </div>
-      </form>
+      </div>
     </div>
-  </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="submit" class="btn-primary fm-btn-sm"><span>Guardar</span></button>
+      <button type="button" class="btn-outline fm-btn-sm modal-close"><span>Cancelar</span></button>
+    </div>
+  </form>
 </div>
 
 <!-- Modal: Eliminar Usuario (confirmación destructiva) -->
 <div class="exit-modal-overlay" id="modal-delete-user">
-  <div class="exit-modal">
+  <div class="exit-modal hf-delete-modal">
     <button class="exit-modal-close" type="button" id="btn-close-delete-user" aria-label="Cerrar">
       <span class="icon">close</span>
     </button>
-    <div class="exit-modal-icon">
-      <span class="icon">delete</span>
+    <div class="exit-modal-icon hf-delete-icon">
+      <span class="icon">error</span>
     </div>
-    <h3 class="exit-modal-title">Eliminar usuario</h3>
-    <p class="exit-modal-body" id="delete-user-message">¿Eliminar a este usuario del equipo? No vas a poder deshacer esta acción.</p>
-    <button class="exit-modal-btn-primary" type="button" id="btn-cancel-delete-user">
-      <span>Cancelar</span>
-    </button>
-    <button class="exit-modal-btn-secondary" type="button" id="btn-confirm-delete-user">
+    <h3 class="exit-modal-title">¿Querés eliminar este usuario?</h3>
+    <p class="exit-modal-body" id="delete-user-message">Este usuario va a perder el acceso al equipo de forma permanente.</p>
+    <button class="hf-danger-btn" type="button" id="btn-confirm-delete-user">
       <span>Eliminar usuario</span>
+    </button>
+    <button class="hf-outline-btn" type="button" id="btn-cancel-delete-user">
+      <span>Salir</span>
     </button>
   </div>
 </div>
@@ -1407,31 +1581,33 @@
 </div>
 
 <!-- Modal: Detalle de la firma -->
-<div class="modal" id="modal-firma-detalle" style="display: none;">
-  <div class="card-wrap">
-    <div class="main-card">
-      <div class="detail-header">
-        <h3 class="card-title">Detalle de la firma</h3>
-        <button class="modal-close" type="button" aria-label="Cerrar">
-          <span class="icon">close</span>
-        </button>
-      </div>
-      <div id="firma-detalle-body"><!-- Contenido cargado por JS --></div>
+<div class="modal fm-overlay" id="modal-firma-detalle" style="display: none;">
+  <div class="fm-modal fm-modal-sm" role="dialog" aria-modal="true" aria-label="Detalle de firma">
+    <div class="fm-modal-head">
+      <h3>Detalle de firma</h3>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
+    </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body" id="firma-detalle-body"><!-- Contenido cargado por JS --></div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="button" class="btn-primary fm-btn-lg modal-close"><span>Cerrar</span></button>
     </div>
   </div>
 </div>
 
 <!-- Modal: Detalle del certificado -->
-<div class="modal" id="modal-certificado-detalle" style="display: none;">
-  <div class="card-wrap">
-    <div class="main-card">
-      <div class="detail-header">
-        <h3 class="card-title">Detalle del certificado</h3>
-        <button class="modal-close" type="button" aria-label="Cerrar">
-          <span class="icon">close</span>
-        </button>
-      </div>
-      <div id="certificado-detalle-body"><!-- Contenido cargado por JS --></div>
+<div class="modal fm-overlay" id="modal-certificado-detalle" style="display: none;">
+  <div class="fm-modal fm-modal-sm" role="dialog" aria-modal="true" aria-label="Detalles del certificado">
+    <div class="fm-modal-head">
+      <h3>Detalles del certificado</h3>
+      <button class="modal-close fm-modal-close" type="button" aria-label="Cerrar"><span class="icon">close</span></button>
+    </div>
+    <hr class="fm-divider">
+    <div class="fm-modal-body" id="certificado-detalle-body"><!-- Contenido cargado por JS --></div>
+    <hr class="fm-divider">
+    <div class="fm-modal-foot">
+      <button type="button" class="btn-primary fm-btn-lg modal-close"><span>Cerrar</span></button>
     </div>
   </div>
 </div>
@@ -1508,9 +1684,20 @@
   </div>
 </div>
 
-<script src="js/app.js?v=34"></script>
+<!-- Aviso de éxito -->
+<div class="hf-toast" id="hf-toast" role="status" aria-live="polite" hidden>
+  <span class="hf-toast-icon"><span class="icon">check</span></span>
+  <div class="hf-toast-text">
+    <strong id="hf-toast-title"></strong>
+    <span id="hf-toast-msg"></span>
+  </div>
+  <button type="button" class="hf-toast-close" aria-label="Cerrar aviso"><span class="icon">close</span></button>
+</div>
+
+<script src="js/app.js?v=36"></script>
 <script src="js/firma-masiva-iconos.js?v=1"></script>
 <script src="js/firma-masiva.js?v=9"></script>
+<script src="js/configuraciones.js?v=1"></script>
 <script src="js/vendor/lottie.min.js"></script>
 <script src="assets/sdk/lottie-data.js"></script>
 <script src="js/branding.js?v=44"></script>

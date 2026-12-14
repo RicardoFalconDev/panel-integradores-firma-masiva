@@ -8,46 +8,15 @@
 
 const demoData = {
   usuarios: [
-    {
-      id: 1,
-      nombre: 'Isaac',
-      apellido: 'Meneses',
-      email: 'isacris23@gmail.com',
-      auth: 'Email',
-      rol: 'Administrador',
-      fechaInvitacion: '2026-07-17 14:32:15',
-      avatar: 'https://randomuser.me/api/portraits/men/32.jpg'
-    },
-    {
-      id: 2,
-      nombre: 'María',
-      apellido: 'González',
-      email: 'maria.gonzalez@empresa.com',
-      auth: 'Email',
-      rol: 'Colaborador',
-      fechaInvitacion: '2026-07-17 13:58:00',
-      avatar: 'https://randomuser.me/api/portraits/women/1.jpg'
-    },
-    {
-      id: 3,
-      nombre: 'Carlos',
-      apellido: 'López',
-      email: 'carlos.lopez@empresa.com',
-      auth: 'Email',
-      rol: 'Colaborador',
-      fechaInvitacion: '2026-07-16 18:21:00',
-      avatar: 'https://randomuser.me/api/portraits/men/5.jpg'
-    },
-    {
-      id: 4,
-      nombre: 'Ana',
-      apellido: 'Rodríguez',
-      email: 'ana.rodriguez@empresa.com',
-      auth: 'Email',
-      rol: 'Administrador',
-      fechaInvitacion: '2026-07-12 16:45:00',
-      avatar: 'https://randomuser.me/api/portraits/women/8.jpg'
-    }
+    { id: 1, nombre: 'Maria', apellido: 'Gonzalez', email: 'carlos.garcia@email.com', rol: 'Administrador', estado: 'activo', fechaInvitacion: '17/03/26' },
+    { id: 2, nombre: 'Juan', apellido: 'Perez', email: 'maria.lopez@email.com', rol: 'Colaborador', estado: 'activo', fechaInvitacion: '17/03/26' },
+    { id: 3, nombre: 'Laura', apellido: 'Martinez', email: 'juan.martinez@email.com', rol: 'Colaborador', estado: 'pendiente', fechaInvitacion: '16/03/26' },
+    { id: 4, nombre: 'Carlos', apellido: 'Ramirez', email: 'ana.rodriguez@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '12/03/26' },
+    { id: 5, nombre: 'Ana', apellido: 'Jimenez', email: 'pedro.ramirez@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '10/03/26' },
+    { id: 6, nombre: 'Claudia', apellido: 'Vega', email: 'laura.sanchez@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '16/03/26' },
+    { id: 7, nombre: 'Ricardo', apellido: 'Torres', email: 'andres.lopez@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '12/03/26' },
+    { id: 8, nombre: 'Patricia', apellido: 'Ortiz', email: 'sofia.fernandez@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '10/03/26' },
+    { id: 9, nombre: 'Jorge', apellido: 'Ruiz', email: 'mauricio.torres@email.com', rol: 'Colaborador', estado: 'por-firmar', fechaInvitacion: '10/03/26' }
   ],
 
   currentUser: {
@@ -66,51 +35,15 @@ const demoData = {
   },
 
   firmasIndividuales: [
-    {
-      id: 1,
-      fecha: '2026-07-20 14:32:15',
-      documento: 'Contrato_001.pdf',
-      estado: 'firmado',
-      certificado: 'CN=Isaac Meneses',
-      hash: '3a7b2c8f...',
-      hashCompleto: '3a7b2c8f9d1e4f6a8b2c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a'
-    },
-    {
-      id: 2,
-      fecha: '2026-07-20 13:45:20',
-      documento: 'Factura_2026_001.pdf',
-      estado: 'firmado',
-      certificado: 'CN=María González',
-      hash: '5d9e4a1c...',
-      hashCompleto: '5d9e4a1c3b8f6d2e4a7c9b1d3f5e7a9c1b3d5f7e9a1c3b5d7f9e1a3c5b7d9f1e'
-    },
-    {
-      id: 3,
-      fecha: '2026-07-20 12:15:45',
-      documento: 'Acuerdo_confidencialidad.pdf',
-      estado: 'pendiente',
-      certificado: 'CN=Carlos López',
-      hash: '7f2b6c8a...',
-      hashCompleto: '7f2b6c8a1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a'
-    },
-    {
-      id: 4,
-      fecha: '2026-07-19 16:20:10',
-      documento: 'Poder_notarial.pdf',
-      estado: 'error',
-      certificado: 'CN=Isaac Meneses',
-      hash: '9c3d7e1f...',
-      hashCompleto: '9c3d7e1f2a4b6c8d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d'
-    },
-    {
-      id: 5,
-      fecha: '2026-07-19 15:10:30',
-      documento: 'Testamento.pdf',
-      estado: 'firmado',
-      certificado: 'CN=Ana Rodríguez',
-      hash: '2e4a8b5c...',
-      hashCompleto: '2e4a8b5c7d9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b'
-    }
+    { id: 1, customId: '000001', documento: 'Contrato de Alquiler', fecha: '17/03/26 · 14:32', nombre: 'Maria Gonzalez', cuil: '32456789', certificado: 'Persona Física', estado: 'error', hash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', serie: '3244gegth67781', vigencia: '17/03/2028' },
+    { id: 2, customId: '000002', documento: 'Acuerdo de Confidencialidad', fecha: '17/03/26 · 13:58', nombre: 'Juan Perez', cuil: '2087345614', certificado: 'Persona Jurídica', estado: 'firmado', hash: '3a7b2c8f9d1e4f6a8b2c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a', serie: '3244gegth67782', vigencia: '17/03/2028' },
+    { id: 3, customId: '000003', documento: 'Factura de Servicios', fecha: '16/03/26 · 18:21', nombre: 'Laura Martinez', cuil: '41203667', certificado: 'Persona Física', estado: 'pendiente', hash: '5d9e4a1c3b8f6d2e4a7c9b1d3f5e7a9c1b3d5f7e9a1c3b5d7f9e1a3c5b7d9f1e', serie: '3244gegth67783', vigencia: '17/03/2028' },
+    { id: 4, customId: '000004', documento: 'Contrato de Prestación de Servicios', fecha: '12/03/26 · 16:45', nombre: 'Carlos Ramirez', cuil: '2758912047', certificado: 'Persona Física', estado: 'pendiente', hash: '7f2b6c8a1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a', serie: '3244gegth67784', vigencia: '17/03/2028' },
+    { id: 5, customId: '000005', documento: 'Acta de Asamblea', fecha: '10/03/26 · 09:12', nombre: 'Ana Jimenez', cuil: '28734102', certificado: 'Persona Física', estado: 'pendiente', hash: '9c3d7e1f2a4b6c8d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d', serie: '3244gegth67785', vigencia: '17/03/2028' },
+    { id: 6, customId: '000006', documento: 'Poder Pedro Ramírez', fecha: '16/03/26 · 18:21', nombre: 'Claudia Vega', cuil: '23412036679', certificado: 'Persona Física', estado: 'pendiente', hash: '2e4a8b5c7d9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b', serie: '3244gegth67786', vigencia: '17/03/2028' },
+    { id: 7, customId: '000007', documento: 'Poder Andrés López', fecha: '12/03/26 · 16:45', nombre: 'Ricardo Torres', cuil: '35891204', certificado: 'Persona Física', estado: 'pendiente', hash: '4b6c8d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e1f3a5b7c', serie: '3244gegth67787', vigencia: '17/03/2028' },
+    { id: 8, customId: '000008', documento: 'Poder Mauricio', fecha: '10/03/26 · 09:12', nombre: 'Patricia Ortiz', cuil: '20324567893', certificado: 'Persona Física', estado: 'pendiente', hash: '6d8e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a3b5c7d9e', serie: '3244gegth67788', vigencia: '17/03/2028' },
+    { id: 9, customId: '000009', documento: 'Poder Mauricio Fernández', fecha: '10/03/26 · 03:12', nombre: 'Jorge Ruiz', cuil: '44012358', certificado: 'Persona Física', estado: 'pendiente', hash: '8f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5d7e9f1a', serie: '3244gegth67789', vigencia: '17/03/2028' }
   ],
 
   // Lotes de firma masiva. La firma ocurre por API; el panel solo los muestra.
@@ -183,97 +116,27 @@ const demoData = {
   ],
 
   certificados: [
-    {
-      id: 1,
-      nombre: 'Isaac Cristian Meneses',
-      cuil: '20-96081435-2',
-      emision: '15/07/2026',
-      vencimiento: '15/07/2028',
-      pinRevocacion: 'A3F9-K2M8-XZ01-QW7R',
-      nroSerie: 'CERT-2026-001',
-      estado: 'activo'
-    },
-    {
-      id: 2,
-      nombre: 'María González',
-      cuil: '27-34567890-1',
-      emision: '10/06/2026',
-      vencimiento: '10/06/2028',
-      pinRevocacion: 'B7L2-P9T4-YH35-VC8N',
-      nroSerie: 'CERT-2026-002',
-      estado: 'revocado'
-    },
-    {
-      id: 3,
-      nombre: 'Carlos López',
-      cuil: '20-30123456-7',
-      emision: '10/07/2026',
-      vencimiento: '10/07/2028',
-      pinRevocacion: 'D1Q6-R5W0-JK92-ES4X',
-      nroSerie: 'CERT-2026-003',
-      estado: 'activo'
-    },
-    {
-      id: 4,
-      nombre: 'Ana Rodríguez',
-      cuil: '27-28901234-5',
-      emision: '20/08/2023',
-      vencimiento: '20/08/2025',
-      pinRevocacion: 'F8N3-M7C1-UT60-BL9Y',
-      nroSerie: 'CERT-2026-004',
-      estado: 'vencido'
-    }
+    { id: 1, customId: '000001', nombre: 'Maria Gonzalez', cuil: '32456789', emision: '17/03/26', vencimiento: '17/03/28', tipo: 'Persona Física', estado: 'revocado', nroSerie: '3244gegth67781', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 2, customId: '000002', nombre: 'Juan Perez', cuil: '2087345614', emision: '17/03/26', vencimiento: '17/03/28', tipo: 'Persona Jurídica', estado: 'activo', nroSerie: '3244gegth67782', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 3, customId: '000003', nombre: 'Laura Martinez', cuil: '41203667', emision: '16/03/26', vencimiento: '16/03/28', tipo: 'Persona Física', estado: 'por-vencer', nroSerie: '3244gegth67783', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 4, customId: '000004', nombre: 'Carlos Ramirez', cuil: '2758912047', emision: '12/03/26', vencimiento: '12/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67784', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 5, customId: '000005', nombre: 'Ana Jimenez', cuil: '28734102', emision: '10/03/26', vencimiento: '10/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67785', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 6, customId: '000006', nombre: 'Claudia Vega', cuil: '23412036679', emision: '16/03/26', vencimiento: '16/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67786', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 7, customId: '000007', nombre: 'Ricardo Torres', cuil: '35891204', emision: '12/03/26', vencimiento: '12/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67787', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 8, customId: '000008', nombre: 'Patricia Ortiz', cuil: '20324567893', emision: '10/03/26', vencimiento: '10/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67788', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' },
+    { id: 9, customId: '000009', nombre: 'Jorge Ruiz', cuil: '44012358', emision: '10/03/26', vencimiento: '10/03/28', tipo: 'Persona Física', estado: 'vencido', nroSerie: '3244gegth67789', almacenamiento: 'Nube', autoridad: 'AC-LAKAUT2' }
   ],
 
   actividad: [
-    {
-      id: 1,
-      usuario: 'Isaac Meneses',
-      fecha: '2026-07-21 09:30:15',
-      ip: '192.168.1.100',
-      origen: 'Chrome - Windows',
-      dispositivo: 'Desktop'
-    },
-    {
-      id: 2,
-      usuario: 'María González',
-      fecha: '2026-07-21 09:25:42',
-      ip: '192.168.1.105',
-      origen: 'Safari - iOS',
-      dispositivo: 'iPhone 13'
-    },
-    {
-      id: 3,
-      usuario: 'Carlos López',
-      fecha: '2026-07-21 09:10:20',
-      ip: '192.168.1.110',
-      origen: 'Firefox - Windows',
-      dispositivo: 'Desktop'
-    },
-    {
-      id: 4,
-      usuario: 'Ana Rodríguez',
-      fecha: '2026-07-21 08:45:30',
-      ip: '192.168.1.115',
-      origen: 'Chrome - macOS',
-      dispositivo: 'MacBook Pro'
-    },
-    {
-      id: 5,
-      usuario: 'Isaac Meneses',
-      fecha: '2026-07-20 18:20:10',
-      ip: '192.168.1.100',
-      origen: 'Chrome - Windows',
-      dispositivo: 'Desktop'
-    },
-    {
-      id: 6,
-      usuario: 'María González',
-      fecha: '2026-07-20 17:35:45',
-      ip: '192.168.1.105',
-      origen: 'Safari - macOS',
-      dispositivo: 'iPad Air'
-    }
+    { id: 1, usuario: 'Maria Gonzalez', fecha: '17/03/26 · 14:32', ip: '192.168.1.10', origen: 'Chrome - Windows', dispositivo: 'Windows PC' },
+    { id: 2, usuario: 'Juan Perez', fecha: '17/03/26 · 13:58', ip: '192.168.1.11', origen: 'Safari - iOS', dispositivo: 'iPhone' },
+    { id: 3, usuario: 'Laura Martinez', fecha: '16/03/26 · 18:21', ip: '10.0.0.25', origen: 'Firefox - macOS', dispositivo: 'MacBook' },
+    { id: 4, usuario: 'Carlos Ramirez', fecha: '12/03/26 · 16:45', ip: '172.16.0.3', origen: 'Edge - Windows', dispositivo: 'Windows PC' },
+    { id: 5, usuario: 'Ana Jimenez', fecha: '10/03/26 · 09:12', ip: '10.0.0.42', origen: 'Chrome - Android', dispositivo: 'Android' },
+    { id: 6, usuario: 'Claudia Vega', fecha: '16/03/26 · 18:21', ip: '192.168.2.15', origen: 'Safari - macOS', dispositivo: 'MacBook' },
+    { id: 7, usuario: 'Ricardo Torres', fecha: '12/03/26 · 16:45', ip: '172.16.0.8', origen: 'Opera - Linux', dispositivo: 'Linux Desktop' },
+    { id: 8, usuario: 'Patricia Ortiz', fecha: '10/03/26 · 09:12', ip: '10.0.0.100', origen: 'Samsung Internet - Android', dispositivo: 'Samsung Galaxy' },
+    { id: 9, usuario: 'Jorge Ruiz', fecha: '10/03/26 · 03:12', ip: '10.0.0.55', origen: 'Chrome - iOS', dispositivo: 'iPhone' }
   ]
 };
 
@@ -377,6 +240,16 @@ function initTabs() {
 // POBLACIÓN DE TABLAS
 // ─────────────────────────────────────────────────────────────────────
 
+// Primer nombre en minúsculas y sin tildes: es el value de los selects de usuario.
+function hfSlug(nombre) {
+  return nombre.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// Etiqueta de estado centrada en un ancho fijo, como en el diseño.
+function hfBadge(clase, texto, ancho) {
+  return `<div class="hf-badge-cell" style="width:${ancho}px"><span class="badge ${clase}">${texto}</span></div>`;
+}
+
 function populateFiremosTable() {
   const tbody = document.querySelector('#tab-firmas-individual .data-table tbody');
   if (!tbody) return;
@@ -396,20 +269,23 @@ function populateFiremosTable() {
     const estadoBadgeClass = item.estado === 'firmado' ? 'success' : item.estado === 'error' ? 'error' : 'warning';
 
     row.innerHTML = `
-      <td data-col="documento">${item.documento}</td>
+      <td data-col="customId">${item.customId}</td>
+      <td data-col="documento"><span class="hf-truncate">${item.documento}</span></td>
       <td data-col="fecha">${item.fecha}</td>
+      <td data-col="nombre">${item.nombre}</td>
+      <td data-col="cuil">${item.cuil}</td>
       <td data-col="certificado">${item.certificado}</td>
-      <td data-col="estado"><span class="badge ${estadoBadgeClass}">${estadoFirmaLabels[item.estado]}</span></td>
+      <td data-col="estado">${hfBadge(estadoBadgeClass, estadoFirmaLabels[item.estado], 110)}</td>
       <td data-col="acciones">
-        <div class="table-actions">
+        <div class="hf-actions-cell">
           <button class="btn-action-pill" onclick="showFirmaDetalle(${item.id})">Mostrar detalles</button>
         </div>
       </td>
     `;
 
     row.dataset.estado = item.estado;
-    row.dataset.certificado = nameToSlug(item.certificado);
-    row.dataset.filterText = item.documento.toLowerCase();
+    row.dataset.certificado = item.certificado.includes('Jur') ? 'juridica' : 'fisica';
+    row.dataset.filterText = `${item.customId} ${item.documento} ${item.nombre} ${item.cuil}`.toLowerCase();
 
     tbody.appendChild(row);
   });
@@ -468,41 +344,32 @@ function populateCertificadosTable() {
 
   const estadoCertLabels = {
     activo: 'Activo',
-    revocado: 'Revocado',
-    vencido: 'Vencido'
+    'por-vencer': 'Por vencer',
+    vencido: 'Vencido',
+    revocado: 'Revocado'
   };
+  const estadoCertClase = { activo: 'success', 'por-vencer': 'warning', vencido: 'error', revocado: 'error' };
 
   data.forEach(item => {
     const row = document.createElement('tr');
 
-    const estadoBadgeClass = item.estado === 'activo' ? 'success' : item.estado === 'revocado' ? 'error' : 'warning';
-
     row.innerHTML = `
+      <td data-col="customId">${item.customId}</td>
       <td data-col="nombre">${item.nombre}</td>
       <td data-col="cuil">${item.cuil}</td>
-      <td data-col="vencimiento">${item.vencimiento}</td>
       <td data-col="emision">${item.emision}</td>
-      <td data-col="pin">
-        <div class="pin-cell">
-          <span class="pin-masked">${maskSensitiveCode(item.pinRevocacion)}</span>
-          <button type="button" class="icon-copy-btn" aria-label="Copiar PIN de revocación" onclick="copySensitiveCode('${item.pinRevocacion}', this)">
-            <span class="icon">content_copy</span>
-          </button>
-        </div>
-      </td>
-      <td data-col="serie">${item.nroSerie}</td>
-      <td data-col="estado"><span class="badge ${estadoBadgeClass}">${estadoCertLabels[item.estado]}</span></td>
+      <td data-col="vencimiento">${item.vencimiento}</td>
+      <td data-col="tipo">${item.tipo}</td>
+      <td data-col="estado">${hfBadge(estadoCertClase[item.estado], estadoCertLabels[item.estado], 110)}</td>
       <td data-col="acciones">
-        <div class="table-actions">
-          <button class="btn-action-menu" aria-label="Más acciones para ${item.nombre}" onclick="showCertMenu(event, ${item.id})">
-            <span class="icon">more_vert</span>
-          </button>
+        <div class="hf-actions-cell">
+          <button class="btn-action-pill" onclick="showCertificadoDetalle(${item.id})">Mostrar detalles</button>
         </div>
       </td>
     `;
 
     row.dataset.estado = item.estado;
-    row.dataset.filterText = `${item.nombre} ${item.cuil} ${item.nroSerie}`.toLowerCase();
+    row.dataset.filterText = `${item.customId} ${item.nombre} ${item.cuil} ${item.nroSerie}`.toLowerCase();
 
     tbody.appendChild(row);
   });
@@ -518,6 +385,8 @@ function populateUsuariosTable() {
   tbody.innerHTML = '';
   const data = demoData.usuarios;
 
+  const estadoLabels = { activo: 'Activo', pendiente: 'Pendiente', 'por-firmar': 'Por firmar' };
+
   data.forEach(item => {
     const row = document.createElement('tr');
 
@@ -526,8 +395,9 @@ function populateUsuariosTable() {
       <td data-col="email">${item.email}</td>
       <td data-col="invitacion">${item.fechaInvitacion}</td>
       <td data-col="rol">${item.rol}</td>
+      <td data-col="estado">${hfBadge(item.estado === 'activo' ? 'success' : 'warning', estadoLabels[item.estado], 146)}</td>
       <td data-col="acciones">
-        <div class="table-actions">
+        <div class="hf-actions-cell hf-actions-kebab">
           <button class="btn-action-menu" aria-label="Más acciones para ${item.nombre} ${item.apellido}" onclick="showUserMenu(event, ${item.id})">
             <span class="icon">more_vert</span>
           </button>
@@ -535,8 +405,14 @@ function populateUsuariosTable() {
       </td>
     `;
 
+    row.dataset.estado = item.estado;
+    row.dataset.filterText = `${item.nombre} ${item.apellido} ${item.email}`.toLowerCase();
+
     tbody.appendChild(row);
   });
+
+  applyColumnConfig('usuarios');
+  applyToolbarFilters(document.getElementById('section-usuarios'));
 }
 
 function populatePerfil() {
@@ -585,15 +461,10 @@ function populateActividadTable() {
       <td data-col="ip">${item.ip}</td>
       <td data-col="origen">${item.origen}</td>
       <td data-col="dispositivo">${item.dispositivo}</td>
-      <td data-col="acciones">
-        <div class="table-actions">
-          <button class="btn-action-pill" onclick="showActividadDetalle(${item.id})">Mostrar detalles</button>
-        </div>
-      </td>
     `;
 
-    row.dataset.usuario = nameToSlug(item.usuario);
-    row.dataset.filterText = item.usuario.toLowerCase();
+    row.dataset.usuario = hfSlug(item.usuario);
+    row.dataset.filterText = `${item.usuario} ${item.ip} ${item.origen}`.toLowerCase();
 
     tbody.appendChild(row);
   });
@@ -605,6 +476,15 @@ function populateActividadTable() {
 // PANTALLAS DE DETALLE
 // ─────────────────────────────────────────────────────────────────────
 
+// Fila del modal de detalle (mismo diseño que el detalle de firma masiva).
+function hfFila(label, valor, clase = '') {
+  return `
+      <div class="fm-doc-row${clase}">
+        <dt>${label}</dt>
+        <dd>${valor}</dd>
+      </div>`;
+}
+
 function showFirmaDetalle(id) {
   const item = demoData.firmasIndividuales.find(f => f.id === id);
   if (!item) return;
@@ -612,28 +492,18 @@ function showFirmaDetalle(id) {
   const estadoFirmaLabels = { firmado: 'Firmado', pendiente: 'Por firmar', error: 'Error en firma' };
   const estadoBadgeClass = item.estado === 'firmado' ? 'success' : item.estado === 'error' ? 'error' : 'warning';
 
-  document.getElementById('firma-detalle-body').innerHTML = `
-    <div class="profile-field">
-      <label>Documento</label>
-      <p>${item.documento}</p>
-    </div>
-    <div class="profile-field">
-      <label>Estado</label>
-      <p><span class="badge ${estadoBadgeClass}">${estadoFirmaLabels[item.estado]}</span></p>
-    </div>
-    <div class="profile-field">
-      <label>Fecha y hora de firma</label>
-      <p>${item.fecha}</p>
-    </div>
-    <div class="profile-field">
-      <label>Certificado usado</label>
-      <p>${item.certificado}</p>
-    </div>
-    <div class="profile-field">
-      <label>Hash del documento</label>
-      <p class="hash-value">${item.hashCompleto}</p>
-    </div>
-  `;
+  document.getElementById('firma-detalle-body').innerHTML = `<dl class="fm-doc-list">
+      ${hfFila('Estado', `<span class="badge ${estadoBadgeClass}">${estadoFirmaLabels[item.estado]}</span>`)}
+      ${hfFila('Tipo de certificado', item.certificado)}
+      ${hfFila('Nombre', item.nombre)}
+      ${hfFila('CUIL/CUIT', item.cuil)}
+      ${hfFila('Nº de serie', item.serie)}
+      ${hfFila('Vigencia del certificado', item.vigencia)}
+      ${hfFila('HASH', item.hash, ' fm-doc-row-hash')}
+      ${hfFila('Fecha y hora de firma', `${item.fecha.replace(' · ', ' · ')} h`)}
+      ${hfFila('Ubicación', 'CABA, Argentina')}
+      ${hfFila('Dispositivo', 'Google Pixel')}
+    </dl>`;
 
   document.getElementById('modal-firma-detalle').style.display = 'flex';
 }
@@ -642,44 +512,20 @@ function showCertificadoDetalle(id) {
   const item = demoData.certificados.find(c => c.id === id);
   if (!item) return;
 
-  const estadoCertLabels = { activo: 'Activo', revocado: 'Revocado', vencido: 'Vencido' };
-  const estadoBadgeClass = item.estado === 'activo' ? 'success' : item.estado === 'revocado' ? 'error' : 'warning';
+  const estadoCertLabels = { activo: 'Activo', 'por-vencer': 'Por vencer', vencido: 'Vencido', revocado: 'Revocado' };
+  const estadoCertClase = { activo: 'success', 'por-vencer': 'warning', vencido: 'error', revocado: 'error' };
 
-  document.getElementById('certificado-detalle-body').innerHTML = `
-    <div class="profile-field">
-      <label>Estado</label>
-      <p><span class="badge ${estadoBadgeClass}">${estadoCertLabels[item.estado]}</span></p>
-    </div>
-    <div class="profile-field">
-      <label>Nombre</label>
-      <p>${item.nombre}</p>
-    </div>
-    <div class="profile-field">
-      <label>CUIL</label>
-      <p>${item.cuil}</p>
-    </div>
-    <div class="profile-field">
-      <label>Vencimiento</label>
-      <p>${item.vencimiento}</p>
-    </div>
-    <div class="profile-field">
-      <label>Emisión</label>
-      <p>${item.emision}</p>
-    </div>
-    <div class="profile-field">
-      <label>PIN de revocación</label>
-      <p class="pin-cell">
-        <span class="pin-masked">${maskSensitiveCode(item.pinRevocacion)}</span>
-        <button type="button" class="icon-copy-btn" aria-label="Copiar PIN de revocación" onclick="copySensitiveCode('${item.pinRevocacion}', this)">
-          <span class="icon">content_copy</span>
-        </button>
-      </p>
-    </div>
-    <div class="profile-field">
-      <label>Nro de serie</label>
-      <p>${item.nroSerie}</p>
-    </div>
-  `;
+  document.getElementById('certificado-detalle-body').innerHTML = `<dl class="fm-doc-list">
+      ${hfFila('Estado', `<span class="badge ${estadoCertClase[item.estado]}">${estadoCertLabels[item.estado]}</span>`)}
+      ${hfFila('Tipo de certificado', item.tipo)}
+      ${hfFila('Nombre', item.nombre)}
+      ${hfFila('CUIL', item.cuil)}
+      ${hfFila('Fecha de emisión', item.emision)}
+      ${hfFila('Fecha de vencimiento', item.vencimiento)}
+      ${hfFila('Nº de serie', item.nroSerie)}
+      ${hfFila('Tipo de almacenamiento', item.almacenamiento)}
+      ${hfFila('Autoridad Certificante', item.autoridad)}
+    </dl>`;
 
   document.getElementById('modal-certificado-detalle').style.display = 'flex';
 }
@@ -931,6 +777,14 @@ function applyToolbarFilters(containerEl) {
 
     row.style.display = visible ? '' : 'none';
   });
+
+  // El texto de resultados acompaña a los filtros.
+  const paginacion = containerEl.querySelector('.pagination-v2');
+  if (paginacion && typeof fmRenderPaginacion === 'function') {
+    const visibles = Array.from(containerEl.querySelectorAll('.data-table tbody tr'))
+      .filter(row => row.style.display !== 'none').length;
+    fmRenderPaginacion(paginacion, { page: 1, total: visibles, onPage: () => {} });
+  }
 }
 
 function initToolbarFilters(containerEl) {
@@ -1119,7 +973,7 @@ function initDateRangePicker(wrapEl) {
     } else if (rangeStart) {
       label.textContent = `Desde ${shortMonthNames[rangeStart.getMonth()]} ${String(rangeStart.getDate()).padStart(2, '0')}`;
     } else {
-      label.textContent = instanceId === 'firmas-masiva' ? 'Seleccionar fecha' : 'Seleccionar fechas';
+      label.textContent = 'Seleccionar fecha';
     }
     popover.style.display = 'none';
   });
@@ -1135,8 +989,13 @@ function initDateRangePicker(wrapEl) {
 
 const filterConfigs = {
   'firmas-individual': [
+    { key: 'certificado', label: 'Certificado', visible: true },
     { key: 'estado', label: 'Estado', visible: true },
-    { key: 'certificado', label: 'Certificado', visible: true }
+    { key: 'fecha', label: 'Fecha', visible: true }
+  ],
+  usuarios: [
+    { key: 'estado', label: 'Estado', visible: true },
+    { key: 'fecha', label: 'Fecha', visible: true }
   ],
   'firmas-masiva': [
     { key: 'estado', label: 'Estado', visible: true },
@@ -1150,7 +1009,8 @@ const filterConfigs = {
 const filterPanelSelectors = {
   'firmas-individual': '#tab-firmas-individual .toolbar-group',
   'firmas-masiva': '#firma-masiva-lista .toolbar-group',
-  certificados: '#section-certificados .toolbar-group'
+  certificados: '#section-certificados .toolbar-group',
+  usuarios: '#section-usuarios .toolbar-group'
 };
 
 let currentFilterConfigTable = null;
@@ -1172,10 +1032,10 @@ function openFilterConfig(tableKey) {
   const list = document.getElementById('filters-config-list');
 
   list.innerHTML = config.map(filter => `
-    <div class="column-item" data-key="${filter.key}">
-      <input type="checkbox" id="filter-cfg-${tableKey}-${filter.key}" ${filter.visible ? 'checked' : ''}>
-      <label for="filter-cfg-${tableKey}-${filter.key}">${filter.label}</label>
-    </div>
+    <label class="fm-check-item" data-key="${filter.key}">
+      <input type="checkbox" class="fm-check" id="filter-cfg-${tableKey}-${filter.key}" ${filter.visible ? 'checked' : ''}>
+      <span class="fm-check-label">${filter.label}</span>
+    </label>
   `).join('');
 
   document.getElementById('modal-filters-config').style.display = 'flex';
@@ -1184,7 +1044,7 @@ function openFilterConfig(tableKey) {
 function saveFilterConfig() {
   if (!currentFilterConfigTable) return;
 
-  const items = document.querySelectorAll('#filters-config-list .column-item');
+  const items = document.querySelectorAll('#filters-config-list .fm-check-item');
   const previousConfig = filterConfigs[currentFilterConfigTable];
 
   filterConfigs[currentFilterConfigTable] = Array.from(items).map(item => {
@@ -1253,8 +1113,11 @@ function initToolbarOptionsMenu(wrapEl) {
 
 const columnConfigs = {
   'firmas-individual': [
+    { key: 'customId', label: 'Custom ID', visible: true },
     { key: 'documento', label: 'Nombre del documento', visible: true },
     { key: 'fecha', label: 'Fecha de firma', visible: true },
+    { key: 'nombre', label: 'Nombre', visible: true },
+    { key: 'cuil', label: 'CUIL/CUIT', visible: true },
     { key: 'certificado', label: 'Certificado', visible: true },
     { key: 'estado', label: 'Estado', visible: true }
   ],
@@ -1266,12 +1129,19 @@ const columnConfigs = {
     { key: 'estado', label: 'Estado', visible: true }
   ],
   certificados: [
+    { key: 'customId', label: 'Custom ID', visible: true },
     { key: 'nombre', label: 'Nombre', visible: true },
-    { key: 'cuil', label: 'CUIL', visible: true },
-    { key: 'vencimiento', label: 'Vencimiento', visible: true },
+    { key: 'cuil', label: 'CUIL/CUIT', visible: true },
     { key: 'emision', label: 'Emisión', visible: true },
-    { key: 'pin', label: 'PIN de revocación', visible: true },
-    { key: 'serie', label: 'Nro de serie', visible: true },
+    { key: 'vencimiento', label: 'Vencimiento', visible: true },
+    { key: 'tipo', label: 'Tipo de certificado', visible: true },
+    { key: 'estado', label: 'Estado', visible: true }
+  ],
+  usuarios: [
+    { key: 'nombre', label: 'Nombre', visible: true },
+    { key: 'email', label: 'Mail', visible: true },
+    { key: 'invitacion', label: 'Fecha de invitación', visible: true },
+    { key: 'rol', label: 'Rol', visible: true },
     { key: 'estado', label: 'Estado', visible: true }
   ]
 };
@@ -1279,7 +1149,8 @@ const columnConfigs = {
 const columnConfigTableSelectors = {
   'firmas-individual': '#tab-firmas-individual .data-table',
   'firmas-masiva': '#fm-lista-tabla',
-  certificados: '#section-certificados .data-table'
+  certificados: '#section-certificados .data-table',
+  usuarios: '#section-usuarios .data-table'
 };
 
 let currentColumnConfigTable = null;
@@ -1316,14 +1187,14 @@ function openColumnConfig(tableKey) {
   const list = document.getElementById('columns-config-list');
 
   list.innerHTML = config.map(col => `
-    <div class="column-item" draggable="true" data-key="${col.key}">
-      <span class="icon drag-handle">drag_indicator</span>
-      <input type="checkbox" id="col-${tableKey}-${col.key}" ${col.visible ? 'checked' : ''}>
-      <label for="col-${tableKey}-${col.key}">${col.label}</label>
-    </div>
+    <label class="fm-check-item" draggable="true" data-key="${col.key}">
+      <input type="checkbox" class="fm-check" id="col-${tableKey}-${col.key}" ${col.visible ? 'checked' : ''}>
+      <span class="fm-check-label">${col.label}</span>
+      <span class="icon fm-drag-handle" aria-hidden="true">drag_indicator</span>
+    </label>
   `).join('');
 
-  initColumnDragAndDrop(list);
+  fmArrastrar(list);
   document.getElementById('modal-columns').style.display = 'flex';
 }
 
@@ -1354,7 +1225,7 @@ function initColumnDragAndDrop(list) {
 function saveColumnConfig() {
   if (!currentColumnConfigTable) return;
 
-  const items = document.querySelectorAll('#columns-config-list .column-item');
+  const items = document.querySelectorAll('#columns-config-list .fm-check-item');
   const previousConfig = columnConfigs[currentColumnConfigTable];
 
   columnConfigs[currentColumnConfigTable] = Array.from(items).map(item => {
@@ -1417,11 +1288,47 @@ function initModals() {
   if (formInvite) {
     formInvite.addEventListener('submit', (e) => {
       e.preventDefault();
-      alert('Usuario invitado correctamente');
+      const email = document.getElementById('invite-email').value.trim();
+      const rol = document.getElementById('invite-rol').value;
+      const hoy = new Date();
+      const dd = n => String(n).padStart(2, '0');
+      demoData.usuarios.push({
+        id: Math.max(0, ...demoData.usuarios.map(u => u.id)) + 1,
+        nombre: email.split('@')[0],
+        apellido: '',
+        email,
+        rol,
+        estado: 'pendiente',
+        fechaInvitacion: `${dd(hoy.getDate())}/${dd(hoy.getMonth() + 1)}/${String(hoy.getFullYear()).slice(2)}`
+      });
+      populateUsuariosTable();
       document.getElementById('modal-invite').style.display = 'none';
       formInvite.reset();
+      showToast('Enviamos la invitación', 'Le enviamos un correo electrónico a la persona para que pueda unirse al equipo.');
     });
   }
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// AVISO DE ÉXITO (abajo a la derecha)
+// ─────────────────────────────────────────────────────────────────────
+
+let toastTimer = null;
+
+function showToast(titulo, mensaje) {
+  const toast = document.getElementById('hf-toast');
+  if (!toast) return;
+  document.getElementById('hf-toast-title').textContent = titulo;
+  document.getElementById('hf-toast-msg').textContent = mensaje;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 6000);
+}
+
+function initToast() {
+  const toast = document.getElementById('hf-toast');
+  if (!toast) return;
+  toast.querySelector('.hf-toast-close').addEventListener('click', () => { toast.hidden = true; });
 }
 
 let currentUserMenuId = null;
@@ -1479,7 +1386,7 @@ function openDeleteUserModal(userId) {
   if (!user) return;
 
   document.getElementById('delete-user-message').textContent =
-    `¿Eliminar a ${user.nombre} ${user.apellido} del equipo? No vas a poder deshacer esta acción.`;
+    `${user.nombre} ${user.apellido} va a perder el acceso al equipo de forma permanente.`;
 
   const overlay = document.getElementById('modal-delete-user');
   overlay.dataset.userId = userId;
@@ -1521,6 +1428,7 @@ function initUserActionModals() {
     if (user) {
       user.rol = document.getElementById('change-role-select').value;
       populateUsuariosTable();
+      showToast('Rol actualizado con éxito', `${user.nombre} ${user.apellido} ahora es ${user.rol === 'Administrador' ? 'administrador' : 'colaborador'} del equipo.`);
     }
     modal.style.display = 'none';
   });
@@ -1549,26 +1457,25 @@ function initUserActionModals() {
 // ─────────────────────────────────────────────────────────────────────
 
 const exportTableSelectors = {
-  'firmas-individual': '#tab-firmas-individual .data-table'
+  'firmas-individual': '#tab-firmas-individual .data-table',
+  certificados: '#section-certificados .data-table'
 };
 
 const exportFileNames = {
-  'firmas-individual': 'firmas-individuales.csv'
+  'firmas-individual': 'firmas-individuales.csv',
+  certificados: 'certificados.csv'
 };
 
 function openExportModal(tableKey) {
   const modal = document.getElementById('modal-export-csv');
   modal.dataset.table = tableKey;
-  modal.querySelector('input[name="export-scope"][value="todos"]').checked = true;
-  document.getElementById('export-date-from').value = '';
-  document.getElementById('export-date-to').value = '';
 
   const config = columnConfigs[tableKey] || [];
   const list = document.getElementById('export-columns-list');
   list.innerHTML = config.map(col => `
-    <label class="column-item">
-      <input type="checkbox" value="${col.key}" checked>
-      <span>${col.label}</span>
+    <label class="fm-check-item">
+      <input type="checkbox" class="fm-check" value="${col.key}" checked>
+      <span class="fm-check-label">${col.label}</span>
     </label>
   `).join('');
 
@@ -1632,9 +1539,9 @@ function initExportCsv() {
   document.getElementById('btn-confirm-export-csv').addEventListener('click', () => {
     const modal = document.getElementById('modal-export-csv');
     const tableKey = modal.dataset.table;
-    const scope = modal.querySelector('input[name="export-scope"]:checked').value;
-    const dateFrom = document.getElementById('export-date-from').value;
-    const dateTo = document.getElementById('export-date-to').value;
+    const scope = 'todos';
+    const dateFrom = '';
+    const dateTo = '';
     const selectedCols = Array.from(
       modal.querySelectorAll('#export-columns-list input[type="checkbox"]:checked')
     ).map(cb => cb.value);
@@ -1697,12 +1604,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.toolbar-daterange-wrap').forEach(initDateRangePicker);
   initToolbarFilters(document.getElementById('tab-firmas-individual'));
   initToolbarFilters(document.getElementById('section-certificados'));
+  initToolbarFilters(document.getElementById('section-usuarios'));
   initToolbarFilters(document.getElementById('section-actividad'));
   initColumnConfig();
   initModals();
   initUserActionModals();
   initCertActionModals();
   initExportCsv();
+  initToast();
   initPerfil();
 
   initHeaderUser();

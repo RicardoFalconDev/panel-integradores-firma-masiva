@@ -86,6 +86,17 @@ Fondos: #fcfcfd (página), #f0f2f4 (sidebar)
 - `inputs.css`: Inputs, selects, form groups
 - `header.css`: Estilos del header
 - `panel.css`: Estilos específicos del panel (tablas, sidebar, etc.)
+- `firma-masiva.css`: Look del handoff compartido (clase `.hf`: encabezado, tarjeta, barra de herramientas, tabla de 62 px, paginación y modales `.fm-modal`). Lo usan Firmas, Firma masiva, Certificados, Equipo y Actividad.
+- `configuraciones.css`: Pantalla de Configuraciones (integración técnica con Lakaut).
+
+### Pantallas alineadas con el handoff de Figma (Portal Integradores)
+
+- **Firmas**: Exportar CSV en el encabezado, columnas Custom ID / documento / fecha / nombre / CUIL-CUIT / certificado / estado, scroll horizontal propio.
+- **Certificados**: Custom ID, nombre, CUIL/CUIT, emisión, vencimiento, tipo y estado (Activo, Por vencer, Vencido, Revocado); "Mostrar detalles" abre el modal de detalle.
+- **Equipo**: estado Activo / Pendiente / Por firmar, menú ⋮ con Cambiar rol y Eliminar usuario, aviso de éxito al invitar o cambiar el rol.
+- **Actividad**: usuario, fecha y hora, IP, origen y dispositivo.
+- **Configuraciones**: datos de la integración, conexión con Lakaut (dominios y webhook con validación), recorridos, operación de entregas y credenciales técnicas (generar, rotar, revocar).
+- El contenido se centra con un ancho máximo de 1440 px en pantallas grandes.
 
 ## 📊 Datos de Demostración
 
@@ -209,11 +220,16 @@ Panel integradores/
 │   │   ├── buttons.css
 │   │   ├── inputs.css
 │   │   ├── header.css
-│   │   └── panel.css
+│   │   ├── panel.css
+│   │   ├── firma-masiva.css
+│   │   └── configuraciones.css
 │   └── icons/
 │       └── logo-fid.svg
 └── js/
-    └── app.js
+    ├── app.js
+    ├── firma-masiva.js
+    ├── firma-masiva-iconos.js
+    └── configuraciones.js
 ```
 
 ## 🎪 Notas de Diseño
