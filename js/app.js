@@ -121,14 +121,15 @@ const demoData = {
       fecha: '2026-03-17 14:32',
       total: 100,
       certificado: 'Maria Gonzalez',
-      erroresPorMotivo: [{ motivo: 'Certificado vencido', cantidad: 5 }, { motivo: 'Formato de documento no soportado', cantidad: 3 }, { motivo: 'Documento duplicado', cantidad: 2 }, { motivo: 'Error de conexión con el firmante', cantidad: 2 }]
+      enProceso: true,
+      erroresPorMotivo: []
     },
     {
       id: 'LOTE-2026-002',
       fecha: '2026-03-17 13:58',
       total: 200,
       certificado: 'Juan Perez',
-      erroresPorMotivo: []
+      erroresPorMotivo: [{ codigo: 'CREDIT_STATE_MISMATCH', cantidad: 12 }, { codigo: 'CERTIFICATE_EXPIRED', cantidad: 6 }, { codigo: 'UNSUPPORTED_DOCUMENT_FORMAT', cantidad: 4 }, { codigo: 'SIGNER_CONNECTION_ERROR', cantidad: 2 }]
     },
     {
       id: 'LOTE-2026-003',
@@ -142,7 +143,7 @@ const demoData = {
       fecha: '2026-03-12 16:45',
       total: 30,
       certificado: 'Carlos Ramirez',
-      erroresPorMotivo: []
+      erroresPorMotivo: [{ codigo: 'CERTIFICATE_EXPIRED', cantidad: 30 }]
     },
     {
       id: 'LOTE-2026-005',
@@ -1118,7 +1119,7 @@ function initDateRangePicker(wrapEl) {
     } else if (rangeStart) {
       label.textContent = `Desde ${shortMonthNames[rangeStart.getMonth()]} ${String(rangeStart.getDate()).padStart(2, '0')}`;
     } else {
-      label.textContent = 'Seleccionar fechas';
+      label.textContent = instanceId === 'firmas-masiva' ? 'Seleccionar fecha' : 'Seleccionar fechas';
     }
     popover.style.display = 'none';
   });
@@ -1258,7 +1259,7 @@ const columnConfigs = {
     { key: 'estado', label: 'Estado', visible: true }
   ],
   'firmas-masiva': [
-    { key: 'lote', label: 'Nombre de sobre', visible: true },
+    { key: 'lote', label: 'Nombre del lote', visible: true },
     { key: 'fecha', label: 'Fecha de creación', visible: true },
     { key: 'total', label: 'Cantidad de documentos', visible: true },
     { key: 'certificado', label: 'Certificado', visible: true },

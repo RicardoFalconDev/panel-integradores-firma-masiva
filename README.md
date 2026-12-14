@@ -12,9 +12,12 @@ Prototipo navegable del panel de gestión de FID (Firma Digital) by Lakaut en HT
 
 2. **Firma masiva** (item propio del menú, sección `firma-masiva`)
    - Es un **visualizador**: la firma se hace por API, fuera del panel. No hay acciones de reintento ni de borrado
-   - Vista general: tabla de lotes (Nombre de sobre, Fecha de creación, Cantidad de documentos, Certificado, Estado) con búsqueda, rango de fechas, filtros de Estado y Certificado, columnas configurables y paginación. Diseño base en Figma (página "Firma masiva")
-   - Vista en detalle (al tocar una fila o el chevron): resumen del lote (documentos, firmados, con error, porcentaje firmado), errores agrupados por motivo (al tocar un motivo se filtra la tabla) y tabla de documentos con Custom ID, fecha de firma, estado y motivo del error, con búsqueda, filtros y paginación. La vista en detalle no está en Figma todavía: se armó con los componentes del panel
-   - Archivos: `assets/css/firma-masiva.css`, `js/firma-masiva.js`. Los datos de demo están en `demoData.firmasMasivas` (`js/app.js`); los documentos de cada lote se generan al abrir el detalle
+   - Vista general: tabla de lotes (Nombre del lote, Fecha de creación, Cantidad de documentos, Certificado, Estado, Acciones) con búsqueda, rango de fechas, filtros de Estado y Certificado, columnas configurables y paginación. El estado del lote es "En proceso" (gris, todavía no se puede abrir), "Firmado" (verde) si no hubo errores, "Firmado parcialmente" (amarillo) si se firmó al menos un documento y otros fallaron, y "Error en firmas" (rojo) solo si no se pudo firmar ninguno
+   - Vista en detalle (al tocar una fila o el chevron): card del lote con título, estado y botón "Exportar CSV", y debajo seis datos con ícono (fechas de creación y finalización, certificado, cantidad de documentos, firmados y con errores); tabla de documentos con búsqueda, filtro de Estado, engranaje para configurar columnas (mostrar/ocultar y reordenar; hay columnas extra como Lote, Hash, CUIT/CUIL o Dispositivo) y paginación; cada fila tiene "Mostrar detalles"
+   - Modales del detalle: "Configurar columnas", "Exportar CSV" (elegís las columnas y descarga el CSV del lote) y "Detalle de firma" (si el documento falló, muestra el código de error y su mensaje)
+   - Los filtros de Estado usan un menú desplegable propio (`fmSelectPersonalizado`); tocar la opción elegida otra vez quita el filtro
+   - Diseño: Figma, página "Firma masiva" (Section "Firma masiva"). Las tablas, la barra y la paginación de esta sección tienen estilos propios en `firma-masiva.css` para coincidir con el handoff
+   - Archivos: `assets/css/firma-masiva.css`, `js/firma-masiva.js`, `js/firma-masiva-iconos.js` (íconos exportados de Figma). Los datos de demo están en `demoData.firmasMasivas` (`js/app.js`); los documentos de cada lote se generan al abrir el detalle
 
 3. **Emisión de Certificados**
    - Tabla con persona, resultado (éxito/fallo), ID del certificado
@@ -136,6 +139,7 @@ assets/
 js/
   app.js            # Lógica de la aplicación
   firma-masiva.js   # Firma masiva: lista de lotes y detalle
+  firma-masiva-iconos.js # Firma masiva: íconos del handoff (SVG)
 ```
 
 ## 🎯 Funcionalidades Implementadas
